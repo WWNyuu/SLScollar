@@ -21,7 +21,7 @@ A modern cockpit and avionics for the DCS MiG-29A Fulcrum, version 0.5: three co
 
 ## Multiplayer
 
-In the public version the datalink fails the integrity check on purpose, and HUD symbols, extra weapons, air refuelling and carrier operations fail it too. MP-safe mode in SLS Hub takes them all out with one switch and puts them back.
+In the public version the datalink fails the integrity check on purpose, and HUD symbols, goggles, the glass monocle, extra weapons, ECM, air refuelling and carrier operations fail it too. MP-safe mode in SLS Hub (close DCS, press Apply) takes them all out and puts them back.
 
 ## Credits
 
