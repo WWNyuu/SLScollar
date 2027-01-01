@@ -69,21 +69,29 @@
 <section class="band panel" id="pages">
   <div class="head">
     <h2>Press the keys</h2>
-    <p>This is the tall MFD and its pages. The top keys pick a group and the bottom keys pick a page, just like in the jet. Pages without a picture yet show a short text.</p>
+    <p>The CDU and the tall MFD of the MFI cockpit, running the mod's own code in your browser. Type on one and watch the other. Some keys do a second job when you hold them.</p>
   </div>
-  <div class="mfdrow">
-    <div class="mfd" id="mfd">
+  <div class="live" id="live">
+    <div class="unit cdu" id="cdu">
+      <div class="sidek" id="cl"></div>
+      <div class="scr"><canvas role="img" aria-label="CDU"></canvas><p class="wait" id="w1">Starting</p></div>
+      <div class="sidek" id="cr"></div>
+      <div class="keys" id="cb"></div>
+      <div class="rocks" id="ck"></div>
+    </div>
+    <div class="unit mfd" id="mfd">
       <div class="keys" id="kt"></div>
-      <div class="sidek" style="grid-column:1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="scr" id="scr"><img id="si" src="img/site/p_sa.webp" alt="" width="806" height="999"><div class="txtpage" id="st"></div></div>
-      <div class="sidek" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="sidek" id="kl"></div>
+      <div class="scr"><canvas role="img" aria-label="MFD"></canvas><p class="wait" id="w2">Starting</p></div>
+      <div class="sidek" id="kr"></div>
       <div class="keys" id="kb"></div>
+      <div class="rocks" id="kk"></div>
     </div>
-    <div class="desc" id="desc" aria-live="polite">
-      <p class="where">TAC &gt; SA</p><h3>Situation awareness</h3>
-      <p>The picture around your jet, your heading up: contacts, SAM rings, your route, ships and airfields.</p>
-    </div>
+    <div class="combo"><h3>See them work together</h3><div id="co"></div><p id="cn" role="status">Pick one and the keys press themselves. After that it is your turn.</p></div>
   </div>
+  <div class="desc" id="desc"></div>
+  <p class="fine">The flight around it is made up: contacts, wingmen, tanker and radios are stand-ins. The heights are real, the relief under the MAP key is our own drawing. In the jet you see DCS's chart there.</p>
+  <p class="vh" id="ct" aria-live="polite"></p>
 </section>
 
 <section class="band" id="datalink">
@@ -228,6 +236,7 @@
   <ul><li><a href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe">Download setup</a></li><li><a href="manual.html">Pilot manual</a></li><li><a href="history.html">Release history</a></li><li><a href="planner/#mig29">DTC Planner</a></li><li><a href="https://discord.gg/FdZuYeN4kW">Discord</a></li><li><a href="https://github.com/WWNyuu/vitezovi-mig29-mfd">GitHub</a></li></ul>
 </div></div></footer>
 <script src="site.js"></script>
+<script src="live/cockpit.js" defer></script>
 <script>
 {
   /* front pictures: the next one every 10 seconds; picking one stops the rotation */
@@ -257,52 +266,132 @@
   });
 }
 {
-  /* the MFD: group > five bottom keys; [key, title, text, points, picture] */
+  /* CDU and tall MFD. live/cockpit.js runs the mod's own scripts; this part is the keys around the glass and the texts.
+     [page, title, text, left keys 1-5, right keys 1-5, name of the fifth bottom key]; 0 = a key without a job */
   const G = {
-    ATK: [['LOFT', 'Toss attacks', 'Tells you when to pull and when to release so that rockets or bombs land on the steerpoint, wind included.', ['Cues: PULL IN, PULL, HOLD, SHOOT', 'Can release by itself']], 0, 0,
-      ['GMR', 'Ground radar', 'A radar picture worked out from the real terrain, with buildings, roads and runways. It sharpens as it sweeps.', ['Ranges from 10 to 200 km, three close views', 'GMT shows vehicles that move', 'The cursor snaps onto a vehicle or ship and follows it'], 'gmr'],
-      ['TER', 'Terrain', 'The ground ahead, and a side view along your path below it.', ['Red is at your height or above, yellow is too close, green is lower', 'You set the lowest height you accept'], 'ter']],
-    TAC: [['SA', 'Situation awareness', 'The picture around your jet, your heading up: contacts, SAM rings, your route, ships and airfields.', ['Ranges from 20 to 400 km', 'NEXT jumps the cursor to the nearest contact', 'INTC steers you to an intercept'], 'sa'],
-      ['PIC', 'Picture', 'Sorts the contacts into up to five groups, nearest first, and writes the radio call out.', ['Bullseye or BRAA', 'INTC intercepts the group you picked']],
-      ['FLT', 'Flight', 'Your flight of up to eight, kept between flights.', ['Add friendly aircraft from a list', 'The numbers on SA follow your order']],
-      ['RWR', 'SPO-15', 'Direction, type and strength of what the jet\'s own warning receiver hears. A red ring means it is locked on you.', ['Cyrillic letters like on the real lamps', 'SA key puts the threat lines on the SA page'], 'rwr'], 0],
-    NAV: [['RTE', 'Route', 'The route of your cartridge, with a steering bar back onto the leg.', ['Steps to the next point by itself', 'Time on target for any point', 'New points by lat / long or MGRS'], 'rte'],
-      ['PFD', 'Flight instruments', 'Russian style: in the ball the horizon stays level and the jet symbol banks.', ['Flight director to the steerpoint', 'ILS bars for the runway or deck you are lined up with'], 'pfd'],
-      ['LND', 'HSI', 'Heading bug, course and TACAN.', ['TKR tunes the next tanker with a basket'], 'lnd'],
-      ['PNT', 'Point editor', 'Move, add or delete route points in flight. Your cartridge file is never changed.', []],
-      ['BCN', 'Beacons', 'RSBN stations of your cartridge and the nearest ones, with bearing and range.', []]],
-    COM: [['R862', 'The jet\'s own radio', 'Channels and frequencies of the R-862.', ['L2 tunes the next tanker\'s radio', 'LEARN reads all 20 channels from the radio']],
-      ['UHF', 'SRS radio, UHF', 'Twenty channels that you can change, with volume, squawk and ident.', ['Needs SRS running'], 'uhf'],
-      ['VHF', 'SRS radio, VHF', 'The same page for the VHF radio.', ['Needs SRS running']],
-      ['SEND', 'Send to the flight', 'Send the whole route or one point to the members you pick.', ['Shows who received it'], 'send'],
-      ['RECV', 'Received', 'Routes and points from your flight. Nothing changes in your route until you press LOAD or ADD.', ['Your own route stays on the list'], 'recv']],
-    SYS: [['FUEL', 'Fuel planning', 'Fuel at the next steerpoint, range, best speed and altitude, bingo, and what you will have left at home.', ['kg or lb'], 'fuel'],
-      ['DTC', 'Cartridges', 'Pick another data cartridge without leaving the jet.', ['Plan them in the DTC Planner']],
-      ['SMS', 'Stores', 'The jet from behind with every station.', ['CCIP or CCRP', 'Ripple quantity and spacing for the extra bombs'], 'sms'],
-      ['HUD', 'HUD picture', 'The live picture through the glass with the HUD camera on, otherwise the jet\'s own repeater.', []],
-      ['NVG', 'Goggle mode', 'Dims the display so that it does not blind you under the goggles.', []]]
+    ATK: [['LOFT', 'Toss attacks', 'Tells you when to pull and when to release so that rockets or bombs land on the steerpoint, wind included.',
+        [['W+', 'Next steerpoint'], ['W-', 'Previous steerpoint'], ['WPN', 'Pick a weapon by hand'], ['AUTO', 'Releases by itself on this pass'], 0], [['ANG+', 'Steeper release angle'], ['ANG-', 'Flatter release angle'], ['DEF', 'The weapon\'s normal angle'], 0, 0]], 0, 0,
+      ['GMR', 'Ground radar', 'A radar picture worked out from the real terrain, with buildings, roads and runways. It sharpens as it sweeps.',
+        [['GN+', 'Brighter'], ['GN-', 'Darker'], ['CUR', 'Cursor on or off'], ['MARK', 'Waypoint at the cursor'], ['GMT', 'Show vehicles that move']], [['RNG+', 'Longer range, up to 200 km'], ['RNG-', 'Shorter range, down to 10 km'], ['EXP', 'Three close views around the cursor'], ['AZ', 'Narrower or wider fan'], ['FRZ', 'Freeze the picture']]],
+      ['TER', 'Terrain', 'The ground ahead, and a side view along your path below it. Red is at your height or above, yellow is too close, green is lower.',
+        [['WARN', 'Terrain warnings on or off'], ['AUD', 'Their sound on or off'], ['SHDW', 'Ground the radar cannot see: black or dark blue'], 0, 0], [['RNG+', 'Longer range'], ['RNG-', 'Shorter range'], 0, ['MIN+', 'Raise the lowest height you accept'], ['MIN-', 'Lower it, down to OFF']]]],
+    TAC: [['SA', 'Situation awareness', 'The picture around your jet, your heading up: contacts, SAM rings, your route, ships and airfields.',
+        [['FPL', 'Route on or off'], ['NEXT', 'Cursor to the nearest contact, then the next one'], ['INTC', 'Steers you to an intercept'], ['\u0394H', 'Labels show the height difference'], ['DEL', 'Delete the newest mark, once there is one']], [['RNG+', 'Longer range, up to 400 km'], ['RNG-', 'Shorter range, down to 20 km'], ['EXP', 'Close view around the cursor'], ['MAP', 'Moving map: bright, dim, dark, off'], 0], ['CNTR', 'Your jet in the middle or lower down']],
+      ['PIC', 'Picture', 'Sorts the contacts into up to five groups, nearest first, and writes the radio call out.',
+        [['RNG+', 'Longer range'], ['RNG-', 'Shorter range'], ['AUTO', 'Range that fits all groups'], ['INTC', 'Intercept the group you picked, on SA'], ['CALL', 'Bullseye or BRAA']], [['G1', 'Pick group 1'], ['G2', 'Pick group 2'], ['G3', 'Pick group 3'], ['G4', 'Pick group 4'], ['G5', 'Pick group 5']], ['SHOW', 'Hostile, friendly or all']],
+      ['FLT', 'Flight', 'Your flight of up to eight, kept between flights. The numbers on SA follow your order.',
+        [['ADD', 'List friendly aircraft, again = back'], ['DEL', 'Take the selected one out'], ['UP', 'One place up'], ['PREV', 'Page back'], ['NEXT', 'Page forward']], [['1', 'Pick line 1'], ['2', 'Pick line 2'], ['3', 'Pick line 3'], ['4', 'Pick line 4'], ['5', 'Pick line 5']]],
+      ['RWR', 'SPO-15', 'Direction, type and strength of what the jet\'s own warning receiver hears. A red ring means it is locked on you.', [['SA', 'Threat lines on the SA page too'], 0, 0, 0, 0], [0, 0, 0, 0, 0]], 0],
+    NAV: [['RTE', 'Route', 'The route of your cartridge, with a steering bar back onto the leg.',
+        [['PREV', 'Previous steerpoint'], ['NEXT', 'Next steerpoint'], ['AUTO', 'Steps to the next point by itself'], ['DIR', 'Direct from where you are'], ['RTE', 'Pick which points to fly']], [['LOAD', 'Load a cartridge or the mission\'s route'], ['TOT', 'Type a time on target'], ['PT', 'Another point for the time on target'], ['CLR', 'Delete the time on target'], ['ADD', 'New point by lat / long or MGRS']]],
+      ['PFD', 'Flight instruments', 'Russian style: in the ball the horizon stays level and the jet symbol banks.',
+        [['FD', 'Flight director to the steerpoint'], ['SPD', 'IAS or TAS'], ['AMAX', 'Type an altitude ceiling'], ['AMIN', 'Type an altitude floor'], ['RALT', 'Barometric or radar altitude']], [['VSI', 'Climb scale on or off'], ['ILS', 'ILS bars on or off'], ['HUD', 'ILS on the HUD'], 0, 0]],
+      ['LND', 'HSI', 'Heading bug, course and TACAN.',
+        [['HDG', 'Type the heading bug'], ['CRS', 'Type a course'], ['TCN', 'Type a TACAN channel'], ['STP', 'Course to the steerpoint'], ['SYNC', 'Heading bug to your heading']], [['OFF', 'TACAN off'], ['TKR', 'TACAN of the next tanker with a basket'], 0, 0, 0]],
+      ['PNT', 'Point editor', 'Move, add or delete route points in flight. Your cartridge file is never changed.',
+        [['UP', 'Move the point earlier'], ['DN', 'Move it later'], ['POS', 'Type a new position'], ['ADD', 'New point after it'], ['DEL', 'Delete it, press twice']], [['1', 'Cursor on line 1'], ['2', 'Cursor on line 2'], ['3', 'Cursor on line 3'], ['4', 'Cursor on line 4'], ['5', 'Cursor on line 5']]],
+      ['BCN', 'Beacons', 'RSBN stations of your cartridge and the nearest ones, with bearing and range.',
+        [['PREV', 'Previous steerpoint'], ['NEXT', 'Next steerpoint'], ['AUTO', 'Steps to the next point by itself'], ['DIR', 'Direct from where you are'], ['RTE', 'Pick which points to fly']], [['LOAD', 'Load a cartridge or the mission\'s route'], ['TOT', 'Type a time on target'], ['PT', 'Another point for the time on target'], ['CLR', 'Delete the time on target'], ['ADD', 'New point by lat / long or MGRS']]]],
+    COM: [['R862', 'The jet\'s own radio', 'Channels and frequencies of the R-862.',
+        [['MAN', 'Type a frequency'], ['TKR', 'Radio of the next tanker'], ['CHAN', 'Back to the channel'], 0, ['LEARN', 'Read all 20 channels from the radio']], [0, 0, 0, 0, 0]],
+      ['UHF', 'SRS radio, UHF', 'Twenty channels that you can change. Needs SRS running.',
+        [['CH+', 'Next channel'], ['CH-', 'Channel before'], ['VOL+', 'Louder'], ['VOL-', 'Quieter'], ['EDIT', 'Type this channel\'s frequency']], [0, 0, ['SQK', 'Type a squawk'], ['IDNT', 'Ident'], ['SYNC', 'Send both radios to SRS again']]],
+      ['VHF', 'SRS radio, VHF', 'The same page for the VHF radio. Needs SRS running.',
+        [['CH+', 'Next channel'], ['CH-', 'Channel before'], ['VOL+', 'Louder'], ['VOL-', 'Quieter'], ['EDIT', 'Type this channel\'s frequency']], [0, 0, ['SQK', 'Type a squawk'], ['IDNT', 'Ident'], ['SYNC', 'Send both radios to SRS again']]],
+      ['SEND', 'Send to the flight', 'Send the whole route or one point to the members you pick. It shows who received it.',
+        [['RTE', 'Send the whole route'], ['PNT', 'Send one point'], ['UP', 'Point before'], ['DN', 'Next point'], 0], [['1', 'Member 1 in or out'], ['2', 'Member 2 in or out'], ['3', 'Member 3 in or out'], ['4', 'Member 4 in or out'], ['SEND', 'Send it']]],
+      ['RECV', 'Received', 'Routes and points from your flight. Nothing changes in your route until you load it.',
+        [['LOAD', 'Take the route, or fly to the point'], ['UP', 'Point before'], ['DN', 'Next point'], 0, ['DEL', 'Take the entry off the list']], [['1', 'Pick entry 1'], ['2', 'Pick entry 2'], ['3', 'Pick entry 3'], ['4', 'Pick entry 4'], ['5', 'Pick entry 5']]]],
+    SYS: [['FUEL', 'Fuel planning', 'Fuel at the next steerpoint, range, best speed and altitude, bingo, and what you will have left at home.',
+        [['BNGO', 'Type your bingo fuel'], ['HOME', 'Next airfield to land at'], ['DRFT', 'HUD drift cutout on or off'], ['TRUE', 'True or magnetic headings, on all pages'], ['KM/M', 'Metric or imperial, on all pages']], [['HMD+', 'Helmet display brighter'], ['HMD-', 'Helmet display dimmer'], ['VISR', 'With the visor down only, or always'], ['RWR', 'Threats on the helmet'], ['FLT', 'Your flight on the helmet']]],
+      ['DTC', 'Cartridges', 'Pick another data cartridge without leaving the jet. OFF only hides the route on SA. You plan them in the DTC Planner.',
+        [['BACK', 'Back to the route'], ['RFSH', 'Read the folder again'], 0, ['PREV', 'Page back'], ['NEXT', 'Page forward']], [['1', 'Load line 1'], ['2', 'Load line 2'], ['3', 'Load line 3'], ['4', 'Load line 4'], ['5', 'Load line 5']]],
+      ['SMS', 'Stores', 'The jet from behind with every station. Amber is selected.',
+        [['CCIP', 'CCIP or CCRP'], 0, 0, 0, 0], [['PAIR', 'Pairs or single bombs'], ['RP', 'How many bombs in a row'], ['INT', 'Spacing between them'], 0, 0]],
+      ['HUD', 'HUD picture', 'The live picture through the glass with the HUD camera on, otherwise the jet\'s own repeater.', [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]],
+      ['NVG', 'Goggle mode', 'Dims the display so that it does not blind you under the goggles. Press it again for normal.']]
   };
-  const $ = i => document.getElementById(i), last = { ATK: 4, TAC: 0, NAV: 1, COM: 4, SYS: 0 }, X = [18, 33.5, 48.5, 63, 78];
-  const el = (t, x, c) => { const e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; };
-  let g = 'TAC';
-  const key = (row, i, name, fn) => { const b = el('button', ''); b.type = 'button'; b.dataset.i = i; b.addEventListener('click', fn); row.append(b); return b; };
-  const top = Object.keys(G).map((k, i) => { const b = key($('kt'), i, k, () => { g = k; draw(); }); b.setAttribute('aria-label', 'Group ' + k); return b; });
-  const bot = [0, 1, 2, 3, 4].map(i => key($('kb'), i, '', () => { if (G[g][i]) { last[g] = i; draw(); } }));
-  function draw() {
-    const P = G[g], i = last[g], [k, title, text, pts, pic] = P[i];
-    top.forEach(b => b.setAttribute('aria-pressed', b.getAttribute('aria-label') === 'Group ' + g));
-    bot.forEach((b, j) => { b.setAttribute('aria-pressed', j === i); b.disabled = !P[j]; b.setAttribute('aria-label', P[j] ? 'Page ' + P[j][0] : 'No page'); });
-    $('scr').classList.toggle('t', !pic);
-    if (pic) { $('si').src = `img/site/p_${pic}.webp`; $('si').alt = `MFD page ${g} ${k}: ${title}`; }
-    else {
-      const lab = (s, j, y, on) => { const e = el('span', s, on ? 'on' : ''); e.style.left = X[j] + '%'; e.style[y] = '1.5%'; return e; }, box = el('div', '');
-      box.append(el('b', k), text);
-      $('st').replaceChildren(...Object.keys(G).map((s, j) => lab(s, j, 'top', s === g)), ...P.map((s, j) => s ? lab(s[0], j, 'bottom', j === i) : ''), box);
-    }
-    const u = el('ul', ''); pts.forEach(s => u.append(el('li', s)));
-    $('desc').replaceChildren(el('p', `${g} > ${k}`, 'where'), el('h3', title), el('p', text), u);
+  const PICK = [[['F1', 'The points of flight member 1'], ['F2', 'The points of flight member 2'], ['F3', 'The points of flight member 3'], ['F4', 'The points of flight member 4'], ['DONE', 'Fly the picked points']],
+    [['1', 'Pick line 1'], ['2', 'Pick line 2'], ['3', 'Pick line 3'], ['4', 'Pick line 4'], ['5', 'Pick line 5']], [['PREV', 'Page back'], ['NEXT', 'Page forward'], 0, ['CLR', 'Take all points out'], ['ALL', 'Fly all points']]];
+  const $ = i => document.getElementById(i), groups = Object.keys(G), BOT = ['B1', 'B2', 'M8', 'B4', 'B5'], five = [1, 2, 3, 4, 5], root = $('live'), keys = {};
+  const SIDE = [...five.map(i => 'M' + i), ...five.map(i => 'R' + i)];
+  const el = (t, x, c) => { const e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; }, wait = ms => new Promise(r => setTimeout(r, ms));
+  let E = null, run = 0, seen = '', typed = false, near = false, vis = false, busy = false;
+  const isCdu = k => k[0] === 'C';
+  const say = () => { clearTimeout(say.t); say.t = setTimeout(() => { if (E) $('ct').textContent = 'CDU: ' + E.text('cdu').filter(x => x.trim()).slice(0, 40).join(', '); }, 500); };
+  const down = (k, v) => { if (!E) return; E.down(k, v); E.step(v ? 2 : 1); E.draw(); look(); if (!v && isCdu(k)) say(); };
+  function key(row, k, name, label) {
+    const b = el('button', label || ''); b.type = 'button'; b.setAttribute('aria-label', name); $(row).append(b); keys[k] = b; let on = false;
+    const up = () => { if (on) { on = false; b.classList.remove('hit'); down(k, 0); } };
+    b.addEventListener('pointerdown', e => { if (e.button || on) return; run++; typed = false; on = true; b.classList.add('hit'); down(k, 1); try { b.setPointerCapture(e.pointerId); } catch (x) { } });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => b.addEventListener(t, up));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    b.addEventListener('click', e => { if (e.detail === 0 && E) { run++; tap(k); } });
   }
-  draw();
+  async function tap(k, ms = 130) { keys[k].classList.add('hit'); down(k, 1); await wait(ms); down(k, 0); keys[k].classList.remove('hit'); }
+  five.forEach(i => { key('cl', 'CL' + i, 'CDU left key ' + i); key('cr', 'CR' + i, 'CDU right key ' + i); key('cb', 'CB' + i, 'CDU bottom key ' + i); key('kl', 'M' + i, 'MFD left key ' + i); key('kr', 'R' + i, 'MFD right key ' + i); key('kt', 'T' + i, 'Group ' + groups[i - 1]); key('kb', BOT[i - 1], 'MFD bottom key ' + i); });
+  const rock = (row, t, a, b) => { const d = el('div', '', 'rock'); d.id = row + t; $(row).append(d); key(d.id, a[0], a[1], a[2]); d.append(el('span', t)); key(d.id, b[0], b[1], b[2]); };
+  rock('ck', '\u042f\u0420\u041a', ['C-', 'CDU darker', '\u2212'], ['C+', 'CDU brighter', '+']);
+  rock('kk', '/', ['DAY', 'MFD day colours', 'DAY'], ['NIGHT', 'MFD night colours', 'NIGHT']); rock('kk', 'BRT', ['BRT-', 'MFD darker', '\u2212'], ['BRT+', 'MFD brighter', '+']); rock('kk', 'SYM', ['SYM-', 'Symbols darker', '\u2212'], ['SYM+', 'Symbols brighter', '+']);
+  /* texts for the page that is on the MFD now */
+  function look() {
+    const [mode, tab, sub] = E.where(), id = [mode === 13, tab, sub].join(); if (id === seen) return; seen = id;
+    const g = groups[tab - 1], P = g && (G[g][sub - 1] || G[g].find(x => x)); if (!P) return; const pick = mode === 13;
+    const jobs = pick ? [...PICK[0], ...PICK[1]] : [...(P[3] || [0, 0, 0, 0, 0]), ...(P[4] || [0, 0, 0, 0, 0])], low = pick ? PICK[2] : G[g].map((x, i) => x ? x : i === 4 && P[5] ? P[5] : 0);
+    groups.forEach((x, i) => keys['T' + (i + 1)].setAttribute('aria-pressed', x === g));
+    BOT.forEach((k, i) => { keys[k].setAttribute('aria-pressed', !pick && i === sub - 1); keys[k].setAttribute('aria-label', low[i] ? `${low[i][0]}, ${low[i][1]}` : 'Key without a job'); keys[k].classList.toggle('idle', !low[i]); });
+    const list = el('div', '', 'klist'), half = [el('div', ''), el('div', '')], row = (k, pos, j) => { const b = el('button', ''); b.type = 'button'; b.append(el('i', pos), el('b', j[0]), el('span', j[1])); b.addEventListener('click', () => { run++; tap(k); }); half[pos[0] === 'L' ? 0 : 1].append(b); };
+    SIDE.forEach((k, i) => { const j = jobs[i]; keys[k].classList.toggle('idle', !j); keys[k].setAttribute('aria-label', j ? `${j[0]}, ${j[1]}` : 'Key without a job'); if (j) row(k, (i < 5 ? 'L' : 'R') + (i % 5 + 1), j); });
+    if (pick) BOT.forEach((k, i) => low[i] && row(k, 'B' + (i + 1), low[i])); else if (P[5]) row('B5', 'B5', P[5]);
+    half.forEach(x => x.children.length && list.append(x));
+    const d = $('desc'), all = () => [...d.querySelectorAll('button')], f = all().indexOf(document.activeElement), t = el('div', '');
+    t.append(el('p', `MFD: ${g} > ${P[0]}`, 'where'), el('h3', P[1]), el('p', P[2])); d.replaceChildren(t, list.children.length ? list : el('p', 'The side keys have no job on this page.', 'where'));
+    if (f >= 0 && all()[f]) all()[f].focus({ preventScroll: true });
+    root.querySelector('.mfd canvas').setAttribute('aria-label', `MFD page ${g} ${P[0]}: ${P[1]}`);
+  }
+  /* both displays at work: each line is one key after the other, on the real scripts */
+  const type = t => [...t].map(c => +c === 0 ? 'CR5' : +c < 6 ? 'CL' + c : 'CR' + (c - 5));
+  const COMBOS = [
+    ['Set your bingo fuel', [['mfd', 5, 1], ['cdu', 5, 'FUEL'], 'CL3', ...type('1500'), 'CB5'], 'You typed 1500 on the CDU. Under BINGO / HOME the MFD now says BINGO 1500 KG, and the jet warns you there.'],
+    ['Type in a new steerpoint', [['mfd', 2, 1], ['cdu', 4, 'ROUTE'], 'CR3', ...type('4330000402000')], 'N 43 30.00, E 040 20.00 is in your route and you are already steering to it. SA shows it ahead of you.'],
+    ['Go direct to steerpoint 3', [['mfd', 3, 1], ['cdu', 4, 'ROUTE'], 'CL3'], 'One press on line 3 of the CDU route, and the steering bar on the MFD follows.'],
+    ['Find the tanker', [['mfd', 3, 3], ['cdu', 3, 'TACAN'], 'CL3'], 'The CDU took the TACAN channel of the next tanker, and the HSI on the MFD uses it.'],
+    ['Change the radio channel', [['mfd', 4, 2], ['cdu', 2, 'COM RADIOS'], 'CR1', 'CR1'], 'Two channels up on the CDU, and the SRS page on the MFD moved with it.'],
+    ['Go dark for the night', [['mfd', 2, 1], ['cdu', 5, 'DISPLAY'], 'CL2'], 'Both displays are in their night colours. DAY on the CDU brings them back.']];
+  async function play(c, b) {
+    if (!E) return; const me = ++run, ok = () => me === run, go = async k => { if (ok()) { await tap(k); await wait(c[1].length > 9 ? 110 : 330); } };
+    [...$('co').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('cn').textContent = 'Watch the keys.';
+    if (innerWidth <= 860) $('cdu').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (E.entry()) await go('CB4');
+    for (const s of c[1]) {
+      if (!ok()) break;
+      if (s[0] === 'mfd') { if (E.where()[1] !== s[1]) await go('T' + s[1]); if (ok() && E.where()[2] !== s[2]) await go(BOT[s[2] - 1]); }
+      else if (s[0] === 'cdu') { for (let n = 0; n < 7 && ok() && !E.text('cdu').slice(0, 2).includes(s[2]); n++) await go('CB' + s[1]); }
+      else await go(s);
+    }
+    if (ok()) { $('cn').textContent = c[2]; run++; } else $('cn').textContent = 'Your turn.';
+    b.setAttribute('aria-pressed', false);
+  }
+  COMBOS.forEach(c => { const b = el('button', c[0]); b.type = 'button'; b.addEventListener('click', () => play(c, b)); $('co').append(b); });
+  { const b = el('button', 'Start over', 'plain'); b.type = 'button'; b.addEventListener('click', () => { run++; $('cn').textContent = 'Fresh jet, full tanks.'; start(); }); $('co').append(b); }
+  /* typing with the real keyboard while the CDU waits for numbers */
+  addEventListener('keydown', e => {
+    if (!E || !vis || e.ctrlKey || e.metaKey || e.altKey || e.repeat || !E.entry() || !(root.contains(document.activeElement) || document.activeElement === document.body)) return;
+    const k = /^[0-9]$/.test(e.key) ? type(e.key)[0] : { Backspace: 'CB1', '-': 'CB2', Escape: 'CB4', Enter: typed ? 'CB5' : 0 }[e.key]; if (!k) return;
+    typed = true; run++; e.preventDefault(); tap(k, 70);
+  });
+  async function start() {
+    if (busy) return; busy = true; E = null; seen = ''; root.classList.remove('on'); ['w1', 'w2'].forEach(i => $(i).textContent = 'Starting');
+    const c = [...root.querySelectorAll('canvas')].map(o => { const n = o.cloneNode(); o.replaceWith(n); const x = o.getContext('webgl2'), l = x && x.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return n; });
+    try { const e = await window.Cockpit.boot(c[1], c[0]); e.draw(true); E = e; root.classList.add('on'); look(); }
+    catch (x) { console.error(x); ['w1', 'w2'].forEach(i => $(i).textContent = 'This browser cannot run it. You see a still picture.'); }
+    busy = false;
+  }
+  /* loaded when the section comes close, time runs only while it is on screen */
+  new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); const go = () => window.Cockpit ? start() : setTimeout(go, 50); go(); } }, { rootMargin: '500px' }).observe(root);
+  new IntersectionObserver(e => { vis = e[e.length - 1].isIntersecting; }).observe(root);
+  addEventListener('resize', () => { if (E) E.draw(true); });
+  setInterval(() => { if (E && vis && !document.hidden) { E.step(1); E.draw(); look(); } }, 50);
 }
 </script>
 </body>
