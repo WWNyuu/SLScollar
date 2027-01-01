@@ -140,8 +140,6 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
 }
 
 /* site navigation and download buttons (GitHub Pages) */
-.soon { background: var(--red); color: #fff; }
-.soon .wrap { padding-block: 12px; font-size: 16px; }
 .site-nav { background: var(--sheet); border-bottom: 1px solid var(--rule); }
 .site-nav .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-block: 10px; }
 .site-nav .brand { font-family: var(--display); font-weight: 600; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; color: var(--ink); text-decoration: none; }
@@ -162,7 +160,6 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
 </style>
 </head>
 <body>
-<div class="soon" role="note"><div class="wrap"><strong>SLS COLLAR 0.5 is coming soon.</strong> This page already shows what it brings. The download today is still version 0.4.37, and SLS Hub will offer you 0.5 as soon as it is out.</div></div>
 
 
 
@@ -180,7 +177,7 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
 </div></header>
 <div class="ctrl"><div class="wrap">
   <span>BULLETIN <b>SLS / COLLAR MFD-1</b></span>
-  <span>VERSION <b>0.5, COMING SOON</b></span>
+  <span>VERSION <b>0.5</b></span>
   <span>AIRCRAFT <b>MiG-29A FULCRUM</b></span>
   <span>COCKPITS <b>POLISH / TALL MFI / WIDE MFI</b></span>
 </div></div>
@@ -190,9 +187,9 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
     <div class="eyebrow">Short Leash Systems · for the DCS MiG-29A</div>
     <h1>SLS <span>COLLAR</span></h1>
     <p class="lead"><b>C</b>ombat <b>O</b>verlay and <b>L</b>ink <b>L</b>ayer, <b>A</b>vionics <b>R</b>etrofit. A modern cockpit and avionics for the MiG-29A in DCS: a datalink picture on a moving map, intercept steering, navigation with time on target, fuel planning, stores, threat and terrain warnings, a helmet display, air-to-air refuelling and carrier operations. Fly it in one of three cockpits, in metric or imperial units.</p>
-    <p class="req"><strong>Coming in 0.5:</strong> two MFI cockpits with a CDU, catapult and arresting hook, a refuelling probe with a folding arm, a terrain page that warns you, and a new SLS Hub. It is free. You need DCS on Windows and the MiG-29A Fulcrum module.</p>
+    <p class="req"><strong>New in 0.5:</strong> two MFI cockpits with a CDU, catapult and arresting hook, a refuelling probe with a folding arm, a terrain page that warns you, and a new SLS Hub. It is free. You need DCS on Windows and the MiG-29A Fulcrum module.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe">Download SLS COLLAR setup <small>EXE · under 1 MB · today: version 0.4.37</small></a>
+      <a class="btn primary" href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe">Download SLS COLLAR setup <small>EXE · under 1 MB · version 0.5</small></a>
       <a class="btn" href="#new">What's new</a>
       <a class="btn" href="manual.html">Pilot manual</a>
       <a class="btn" href="https://discord.gg/FdZuYeN4kW" target="_blank" rel="noopener">Join our Discord</a>
@@ -220,7 +217,7 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
 
 <main class="wrap">
   <section id="new" aria-labelledby="new-h">
-  <div class="section-head"><h2 id="new-h">Coming in SLS COLLAR 0.5</h2><span class="mono">SL. N1 – SL. N14</span></div>
+  <div class="section-head"><h2 id="new-h">New in SLS COLLAR 0.5</h2><span class="mono">SL. N1 – SL. N14</span></div>
 
   <article class="plate">
     <figure class="media">
@@ -522,7 +519,6 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
   <div>
     <h2>Install</h2>
     <p style="margin-top:16px;color:var(--ink-2)">One small setup program does it all. If you already fly COLLAR, you do not need it again: open SLS Hub, Updates.</p>
-    <p style="margin-top:12px;color:var(--ink-2)">These steps show the 0.5 setup. Until 0.5 is out, the setup installs 0.4.37: its windows look different and it has the Polish cockpit only.</p>
   </div>
   <ol class="steps" style="align-content:start">
     <li><div><b>Download the setup</b><span><a href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe" style="color:var(--blue)">SLS_COLLAR_Setup_web.exe</a>, under 1 MB. It is not code-signed, so Windows SmartScreen warns on the first start: choose "More info", then "Run anyway".</span></div></li>
@@ -538,7 +534,7 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
     <table>
       <thead><tr><th>Rev</th><th>Added</th></tr></thead>
       <tbody>
-        <tr><td>0.5</td><td>Coming soon: Three cockpits (Polish, Tall MFI and Wide MFI with a CDU); carrier operations with ramp, catapult, arresting hook and deck approach; SMT refuelling probe with a folding arm, probe paints; terrain page with TERRAIN and PULL UP warnings; ground radar page (MFI cockpits); helmet display on a glass monocle or the visor; HUD declutter in stages and new bomb sight looks; routes and points sent within the flight; more rockets, loft data for NATO bombs and an ECM box; clip recorder for HUD and MFD; key binds for the new cockpit switches, with Russian or English lettering; new setup and SLS Hub with smaller downloads and Collect logs</td></tr>
+        <tr><td>0.5</td><td>Three cockpits (Polish, Tall MFI and Wide MFI with a CDU); carrier operations with ramp, catapult, arresting hook and deck approach; SMT refuelling probe with a folding arm, probe paints; terrain page with TERRAIN and PULL UP warnings; ground radar page (MFI cockpits); helmet display on a glass monocle or the visor; HUD declutter in stages and new bomb sight looks; routes and points sent within the flight; more rockets, loft data for NATO bombs and an ECM box; clip recorder for HUD and MFD; key binds for the new cockpit switches, with Russian or English lettering; new setup and SLS Hub with smaller downloads and Collect logs</td></tr>
         <tr><td>0.4.37</td><td>The datalink fails the integrity check on purpose in the public version; MP-safe mode takes it out</td></tr>
         <tr><td>0.4.2</td><td>Setup and SLS Hub 0.4.2 (COLLAR 1.9.7): the fixed IFR probe gets its own paint, brown front tube and bare alloy rear tube; the update repaints an installed probe</td></tr>
         <tr><td>0.4.1</td><td>Setup and SLS Hub 0.4.1 (COLLAR 1.9.7): three extras, each a tick in the setup and a switch in SLS Hub. Link 16 overlay (friendly Link 16 tracks and flight fuel on the MFD, also where the export is blocked), air-to-air refuelling (probe and drogue, about 900 kg a minute, centreline tank included, "refuelling complete" call) and the fixed IFR probe on its own station "IFR". MP-safe mode takes refuelling and the probe out with one tick. Updating from 0.4.0 leaves the extras off until you tick them</td></tr>
