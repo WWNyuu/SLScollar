@@ -26,3 +26,7 @@ In the public version the datalink fails the integrity check on purpose, and HUD
 ## Credits
 
 SLS COLLAR (MFD pages, start-up, datalink, Link 16 overlay, air refuelling, IFR probe, setup, SLS Hub and planner): Short Leash Systems / 127th Vitezovi FAS "Wild Wolves". COLLAR Cockpit (MFD, UFCP keypad, radio display, model and textures): Short Leash Systems, built in reference to the Polish Air Force MiG-29A upgrade. DCS World and the MiG-29A Fulcrum: Eagle Dynamics. MFD font: Share Tech Mono (SIL Open Font License).
+
+## The website
+
+Plain HTML, no build step. `site.css` and `site.js` are shared by `index.html`, `manual.html`, `history.html` and `manual-0.4.37.html`. Text that is only true before or after the release carries the class `soon` or `out`; the one line at the top of `site.css` picks which of them shows. A release gets a new section at the top of `history.html`.

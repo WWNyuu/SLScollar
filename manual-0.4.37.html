@@ -3,185 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pilot Manual 0.4.37 - SLS COLLAR for the MiG-29A</title>
+<title>Pilot manual 0.4.37 - SLS COLLAR for the MiG-29A</title>
 <meta name="description" content="Pilot manual for SLS COLLAR, the MFD add-on for the DCS MiG-29A (formerly the Vitezovi MiG-29 MFD): setup and SLS Hub, Link 16, air refuelling, power and start-up, every MFD page with annotated pictures, cartridges, options and troubleshooting.">
 <link rel="icon" href="img/x12.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Share+Tech+Mono&display=swap">
-<style>
-/* Layout: a squadron technical bulletin - a document-control strip, then numbered figure plates (SL.) of the real MFD, image and text side by side, a spec sheet and a revision table. */
-:root {
-  --paper: #eceef0;
-  --sheet: #f7f8f9;
-  --ink: #1b2537;
-  --ink-2: #4a5568;
-  --rule: #c5cbd3;
-  --red: #b8323f;
-  --blue: #2f5aa3;
-  --screen: #0b0f12;
-  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --mono: "Share Tech Mono", ui-monospace, "Consolas", monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #10151f; --sheet: #161d2a; --ink: #e3e7ee; --ink-2: #a3adbd; --rule: #2c3647;
-    --red: #e26a74; --blue: #7aa2e6; --screen: #05080a; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #10151f; --sheet: #161d2a; --ink: #e3e7ee; --ink-2: #a3adbd; --rule: #2c3647;
-  --red: #e26a74; --blue: #7aa2e6; --screen: #05080a; color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); margin: 0; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .01em; text-wrap: balance; margin: 0; line-height: 1.05; }
-p { margin: 0; max-width: 62ch; }
-.mono { font-family: var(--mono); }
-img { display: block; max-width: 100%; height: auto; }
-
-/* document control strip */
-.ctrl { border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
-.ctrl .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 12px; }
-.ctrl b { color: var(--ink); font-weight: 400; }
-
-/* hero */
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; padding-block: 56px 48px; align-items: center; }
-.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
-.hero h1 { font-size: clamp(52px, 8vw, 96px); text-transform: uppercase; margin-top: 12px; }
-.hero h1 span { color: var(--blue); }
-.hero .lead { font-size: 19px; margin-top: 20px; color: var(--ink); }
-.hero .req { margin-top: 24px; padding: 14px 16px; border-left: 3px solid var(--red); background: var(--sheet); font-size: 15px; color: var(--ink-2); max-width: 62ch; }
-.hero .req strong { color: var(--ink); }
-.hero figure { margin: 0; }
-.shot { background: var(--screen); border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
-figcaption { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 10px; }
-figcaption b { color: var(--red); font-weight: 400; margin-right: 8px; }
-
-/* spec sheet */
-.specs { border-block: 1px solid var(--rule); background: var(--sheet); }
-.specs .wrap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-block: 0; }
-.spec { padding: 22px 16px 20px 0; border-right: 1px solid var(--rule); padding-left: 16px; }
-.spec:first-child { padding-left: 0; }
-.spec:last-child { border-right: 0; }
-.spec .v { white-space: nowrap; font-family: var(--display); font-size: clamp(28px, 3.2vw, 40px); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
-.spec .v small { font-size: 18px; color: var(--ink-2); margin-left: 3px; }
-.spec .k { font-size: 13px; color: var(--ink-2); margin-top: 8px; line-height: 1.35; }
-
-/* plates */
-.section-head { padding-block: 72px 8px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
-.section-head h2 { font-size: clamp(34px, 5vw, 48px); text-transform: uppercase; }
-.section-head .mono { color: var(--red); font-size: 14px; }
-.plate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding-block: 40px; border-top: 1px solid var(--rule); align-items: start; }
-.plate:first-of-type { border-top: 0; }
-.plate.flip .media { order: 2; }
-.plate h3 { font-size: 30px; text-transform: uppercase; margin-bottom: 14px; }
-.plate p + p { margin-top: 12px; }
-.plate ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.plate li { padding-left: 22px; position: relative; max-width: 60ch; }
-.plate li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--red); }
-.btns { font-family: var(--mono); font-size: 14px; color: var(--blue); }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 8px 40px; }
-.trio figure { margin: 0; }
-.trio p { font-size: 15px; color: var(--ink-2); margin-top: 6px; }
-.trio h3 { font-size: 22px; text-transform: uppercase; margin-top: 14px; }
-
-/* install */
-.install { background: var(--sheet); border-block: 1px solid var(--rule); margin-top: 72px; }
-.install .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; padding-block: 56px; }
-.install h2 { font-size: clamp(34px, 5vw, 48px); text-transform: uppercase; }
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 18px; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
-.steps li::before { content: counter(s); font-family: var(--display); font-size: 34px; font-weight: 600; color: var(--red); line-height: 1; }
-.steps b { display: block; font-weight: 600; }
-.steps span { color: var(--ink-2); font-size: 15px; }
-
-/* revisions */
-.rev-wrap { overflow-x: auto; margin-top: 24px; }
-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
-th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .08em; }
-td:first-child { font-family: var(--mono); color: var(--red); white-space: nowrap; width: 72px; }
-.credits { padding-block: 56px 72px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px; align-items: center; }
-.credits img { width: 120px; }
-.credits p { color: var(--ink-2); font-size: 15px; }
-.credits p + p { margin-top: 8px; }
-
-@media (max-width: 860px) {
-  .hero .wrap, .plate, .install .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .plate.flip .media { order: 0; }
-  .specs .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .spec:nth-child(3) { border-right: 0; }
-  .spec:nth-child(n+4) { border-top: 1px solid var(--rule); }
-  .spec:nth-child(4) { padding-left: 0; }
-  .trio { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 480px) {
-  .specs .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spec { border-right: 0; padding-left: 0; }
-  .spec:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .pair { grid-template-columns: minmax(0, 1fr); }
-  .credits { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* site navigation and download buttons (GitHub Pages) */
-.site-nav { background: var(--sheet); border-bottom: 1px solid var(--rule); }
-.site-nav .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-block: 10px; }
-.site-nav .brand { font-family: var(--display); font-weight: 600; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; color: var(--ink); text-decoration: none; }
-.site-nav nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--mono); font-size: 14px; }
-.site-nav nav a { color: var(--ink-2); text-decoration: none; }
-.site-nav nav a:hover, .site-nav nav a[aria-current] { color: var(--blue); }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 4px; font-family: var(--mono); font-size: 15px; text-decoration: none; border: 1px solid var(--blue); color: var(--blue); }
-.btn.primary { background: var(--blue); color: var(--paper); }
-.btn small { opacity: .8; font-size: 12px; }
-.btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-</style>
-<style>
-.man { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px; }
-.toc { position: sticky; top: 16px; align-self: start; font-family: var(--mono); font-size: 14px; }
-.toc b { display: block; color: var(--red); font-weight: 400; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; margin-bottom: 8px; }
-.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.toc a { color: var(--ink-2); text-decoration: none; }
-.toc a:hover { color: var(--blue); }
-.doc { max-width: 760px; min-width: 0; }
-.doc h1 { font-size: clamp(40px, 6vw, 64px); text-transform: uppercase; }
-.doc h2 { font-size: clamp(28px, 4vw, 38px); text-transform: uppercase; margin: 56px 0 14px; padding-top: 14px; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
-.doc p, .doc li { max-width: 68ch; }
-.doc p { margin: 12px 0; }
-.doc ul, .doc ol { padding-left: 22px; }
-.doc li { margin: 4px 0; }
-.doc a { color: var(--blue); }
-.doc code { font-family: var(--mono); font-size: .95em; background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
-.fig { margin: 24px 0 8px; max-width: 520px; }
-.fig.wide { max-width: 100%; }
-.fig .shot { width: fit-content; max-width: 100%; }
-.fig.wide .shot { background: #0e1116; }
-.doc .legend { margin: 8px 0 24px; padding: 14px 16px 14px 40px; background: var(--sheet); border-left: 3px solid #e8a12a; font-size: 15px; max-width: 520px; }
-.doc .legend li { margin: 2px 0; }
-.doc .legend li::marker { font-family: var(--mono); color: #c47f0e; font-weight: 600; }
-.tbl { overflow-x: auto; margin: 16px 0; }
-.tbl table { min-width: 0; }
-.lead2 { font-size: 18px; color: var(--ink-2); margin-top: 12px; }
-@media (max-width: 860px) { .man { grid-template-columns: minmax(0,1fr); gap: 24px; } .toc { position: static; } }
-</style>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="site-nav"><div class="wrap">
-  <a class="brand" href="./">SLS COLLAR</a>
-  <nav aria-label="Site">
-    <a href="./">Overview</a>
-    <a href="manual.html">Pilot manual</a>
-    <a href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe">Download setup</a>
-    <a href="https://discord.gg/FdZuYeN4kW">Discord</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="img/site/emblem.webp" alt="" width="200" height="240">SLS COLLAR</a>
+  <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Site">
+    <a href="./#new">Cockpits</a><a href="./#pages">MFD pages</a><a href="./#multiplayer">Multiplayer</a><a href="manual.html">Pilot manual</a><a href="planner/#mig29">DTC Planner</a><a href="https://discord.gg/FdZuYeN4kW">Discord</a><a href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe" class="dl">Download</a>
   </nav>
-</div></header>
+</div></div>
+<div class="note" role="note"><div class="wrap"><p>This is the manual for version 0.4.37. The newer one is <a href="manual.html">here</a>.</p></div></div>
 <div class="wrap man">
   <aside class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#new-in-collar">New in SLS COLLAR 1.9.7</a></li><li><a href="#extras">Extras: Link 16, air refuelling, IFR probe</a></li><li><a href="#new-in-v1-8-6">New in v1.8.6</a></li><li><a href="#before-you-fly">Before you fly</a></li><li><a href="#power-and-start-up">Power and start-up</a></li><li><a href="#the-bezel">The bezel</a></li><li><a href="#menu-and-moving-between-pages">MENU and moving between pages</a></li><li><a href="#sa-page">SA page</a></li><li><a href="#picture-and-intc">PICTURE and INTC</a></li><li><a href="#nav-page">NAV page</a></li><li><a href="#hsi-com-nav-fpas-sms-flt-and-rwr">HSI, COM/NAV, FPAS, SMS, FLT and RWR</a></li><li><a href="#loft-page">LOFT page</a></li><li><a href="#ufcp-buttons-and-the-stp-switch">UFCP buttons and the STP switch</a></li><li><a href="#data-cartridges-drawings-and-the-dtc-planner">Data cartridges, drawings and the DTC Planner</a></li><li><a href="#using-the-dtc-planner">Using the DTC Planner</a></li><li><a href="#options-settings-and-troubleshooting">Options, settings and troubleshooting</a></li></ol></aside>
-  <article class="doc">
+  <article class="doc" id="main">
     <h1>Pilot Manual 0.4.37</h1>
     <p><strong>This is the older manual, for version 0.4.37 and the Polish cockpit.</strong> The <a href="manual.html">manual for 0.5</a> has the newer functions. The DTC Planner is explained in more detail here.</p>
     <p>How to fly with SLS COLLAR 1.9.7 by Short Leash Systems, formerly the Vitezovi MiG-29 MFD add-on: one MFD with situational awareness, navigation, intercept, fuel, stores and RWR pages, a helmet display and optional extras, in the COLLAR Cockpit, our own MiG-29A cockpit built in reference to the Polish Air Force MiG-29A upgrade.</p>
@@ -1067,5 +907,14 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
 <p>The SA datalink is a simulation built from the unit list DCS exports (sensor ranges, radar horizon, terrain): DCS has no real Link 16 for the MiG-29.</p>
   </article>
 </div>
+<footer><div class="band"><div class="cols">
+  <img src="img/x12.png" alt="127th Vitezovi FAS Wild Wolves badge" width="360" height="360" loading="lazy">
+  <div>
+    <p>SLS COLLAR stands for Combat Overlay and Link Layer, Avionics Retrofit. It is made by Short Leash Systems and the 127th Vitezovi FAS "Wild Wolves".</p>
+    <p>The COLLAR Cockpit is our own model and textures, built in reference to the Polish Air Force MiG-29A upgrade. DCS World and the MiG-29A Fulcrum belong to Eagle Dynamics. MFD font: Share Tech Mono (SIL Open Font License).</p>
+  </div>
+  <ul><li><a href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe">Download setup</a></li><li><a href="manual.html">Pilot manual</a></li><li><a href="history.html">Release history</a></li><li><a href="planner/#mig29">DTC Planner</a></li><li><a href="https://discord.gg/FdZuYeN4kW">Discord</a></li><li><a href="https://github.com/WWNyuu/vitezovi-mig29-mfd">GitHub</a></li></ul>
+</div></div></footer>
+<script src="site.js"></script>
 </body>
 </html>
