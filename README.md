@@ -25,7 +25,7 @@ In the public version the datalink fails the integrity check on purpose, and HUD
 
 ## Credits
 
-SLS COLLAR (MFD pages, start-up, datalink, Link 16 overlay, air refuelling, IFR probe, setup, SLS Hub and planner): Short Leash Systems / 59th TFW "Dongos". COLLAR Cockpit (MFD, UFCP keypad, radio display, model and textures): Short Leash Systems, built in reference to the Polish Air Force MiG-29A upgrade. DCS World and the MiG-29A Fulcrum: Eagle Dynamics. MFD font: Share Tech Mono (SIL Open Font License).
+SLS COLLAR (MFD pages, start-up, datalink, Link 16 overlay, air refuelling, IFR probe, setup, SLS Hub and planner): Short Leash Systems / 59th TFW "Dongos". COLLAR Cockpit (MFD, UFCP keypad, radio display, model and textures): Short Leash Systems, built in reference to two real upgrades of the MiG-29: the Polish Air Force one (Polish cockpit) and the one with the MFI-55 display (MFI cockpits). DCS World and the MiG-29A Fulcrum: Eagle Dynamics. MFD font: Share Tech Mono (SIL Open Font License).
 
 ## The website
 
