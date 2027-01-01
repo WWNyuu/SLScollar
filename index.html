@@ -7,7 +7,7 @@
 <meta name="description" content="SLS COLLAR for the DCS MiG-29A Fulcrum: a modern MFD in its own COLLAR Cockpit with a datalink SA page, Link 16, air-to-air refuelling with a fixed probe, a helmet display, intercept steering, navigation, fuel planning, stores and RWR. One small setup and the SLS Hub tray tool.">
 <meta property="og:title" content="SLS COLLAR - MFD and avionics retrofit for the DCS MiG-29A">
 <meta property="og:description" content="Three cockpits, carrier operations, datalink SA page, Link 16, air-to-air refuelling, terrain warning, helmet display, PICTURE and intercept, NAV with time on target, FPAS, SMS and RWR for the MiG-29A, in a cockpit of our own.">
-<meta property="og:image" content="https://wwnyuu.github.io/vitezovi-mig29-mfd/img/v5_hero.jpg">
+<meta property="og:image" content="https://wwnyuu.github.io/vitezovi-mig29-mfd/img/hero1.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/x12.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +60,14 @@ img { display: block; max-width: 100%; height: auto; }
 .hero .req { margin-top: 24px; padding: 14px 16px; border-left: 3px solid var(--red); background: var(--sheet); font-size: 15px; color: var(--ink-2); max-width: 62ch; }
 .hero .req strong { color: var(--ink); }
 .hero figure { margin: 0; }
+.rot .shot { position: relative; aspect-ratio: 1380 / 891; }
+.rot .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.rot .shot img.on { opacity: 1; }
+.rot .dots { float: right; display: inline-flex; margin: -6px -8px 0 8px; }
+.rot .dots button { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }
+.rot .dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: auto; border-radius: 50%; border: 1px solid var(--blue); }
+.rot .dots button[aria-current]::before { background: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .rot .shot img { transition: none; } }
 .shot { background: var(--screen); border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
 figcaption { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 10px; }
 figcaption b { color: var(--red); font-weight: 400; margin-right: 8px; }
@@ -190,9 +198,14 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
       <a class="btn" href="https://discord.gg/FdZuYeN4kW" target="_blank" rel="noopener">Join our Discord</a>
     </div>
   </div>
-  <figure>
-    <div class="shot"><img src="img/v5_hero.jpg" alt="A MiG-29A in Yugoslavian colours with a shark mouth, in flight over farmland" width="1440" height="810"></div>
-    <figcaption><b>SL. 1</b>MiG-29A in Yugoslavian colours, in DCS</figcaption>
+  <figure class="rot" id="rot">
+    <div class="shot">
+      <img class="on" src="img/hero1.jpg" alt="Three MiG-29As from the front, the lead jet in Yugoslavian colours with a shark mouth" width="1380" height="891">
+      <img src="img/hero2.jpg" alt="Three MiG-29As side by side, one in Yugoslavian and two in Hungarian 59th TFW colours" width="1380" height="891">
+      <img src="img/hero3.jpg" alt="Three MiG-29As in a climbing turn above the clouds" width="1380" height="891">
+    </div>
+    <figcaption><b>SL. 1</b><span>MiG-29As in Yugoslavian and Hungarian colours, in DCS</span>
+      <span class="dots"><button type="button" aria-label="Picture 1" aria-current="true"></button><button type="button" aria-label="Picture 2"></button><button type="button" aria-label="Picture 3"></button></span></figcaption>
   </figure>
 </div></header>
 
@@ -567,5 +580,18 @@ td:first-child { font-family: var(--mono); color: var(--red); white-space: nowra
   </div>
 </section>
 
+<script>
+/* front page pictures: the next one fades in every 10 seconds; a click on a dot picks one and stops the rotation */
+(function () {
+  var r = document.getElementById('rot'), p = r.querySelectorAll('.shot img'), d = r.querySelectorAll('.dots button'), n = 0, t;
+  function show(i) {
+    p[n].classList.remove('on'); d[n].removeAttribute('aria-current'); n = i;
+    p[n].classList.add('on'); d[n].setAttribute('aria-current', 'true');
+  }
+  d.forEach(function (b, i) { b.addEventListener('click', function () { clearInterval(t); show(i); }); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    t = setInterval(function () { if (!document.hidden) show((n + 1) % p.length); }, 10000);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot Manual 0.4.37 - SLS COLLAR for the MiG-29A</title>
+<meta name="description" content="Pilot manual for SLS COLLAR, the MFD add-on for the DCS MiG-29A (formerly the Vitezovi MiG-29 MFD): setup and SLS Hub, Link 16, air refuelling, power and start-up, every MFD page with annotated pictures, cartridges, options and troubleshooting.">
+<link rel="icon" href="img/x12.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Share+Tech+Mono&display=swap">
+<style>
+/* Layout: a squadron technical bulletin - a document-control strip, then numbered figure plates (SL.) of the real MFD, image and text side by side, a spec sheet and a revision table. */
+:root {
+  --paper: #eceef0;
+  --sheet: #f7f8f9;
+  --ink: #1b2537;
+  --ink-2: #4a5568;
+  --rule: #c5cbd3;
+  --red: #b8323f;
+  --blue: #2f5aa3;
+  --screen: #0b0f12;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10151f; --sheet: #161d2a; --ink: #e3e7ee; --ink-2: #a3adbd; --rule: #2c3647;
+    --red: #e26a74; --blue: #7aa2e6; --screen: #05080a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10151f; --sheet: #161d2a; --ink: #e3e7ee; --ink-2: #a3adbd; --rule: #2c3647;
+  --red: #e26a74; --blue: #7aa2e6; --screen: #05080a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .01em; text-wrap: balance; margin: 0; line-height: 1.05; }
+p { margin: 0; max-width: 62ch; }
+.mono { font-family: var(--mono); }
+img { display: block; max-width: 100%; height: auto; }
+
+/* document control strip */
+.ctrl { border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.ctrl .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 12px; }
+.ctrl b { color: var(--ink); font-weight: 400; }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; padding-block: 56px 48px; align-items: center; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.hero h1 { font-size: clamp(52px, 8vw, 96px); text-transform: uppercase; margin-top: 12px; }
+.hero h1 span { color: var(--blue); }
+.hero .lead { font-size: 19px; margin-top: 20px; color: var(--ink); }
+.hero .req { margin-top: 24px; padding: 14px 16px; border-left: 3px solid var(--red); background: var(--sheet); font-size: 15px; color: var(--ink-2); max-width: 62ch; }
+.hero .req strong { color: var(--ink); }
+.hero figure { margin: 0; }
+.shot { background: var(--screen); border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
+figcaption { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+figcaption b { color: var(--red); font-weight: 400; margin-right: 8px; }
+
+/* spec sheet */
+.specs { border-block: 1px solid var(--rule); background: var(--sheet); }
+.specs .wrap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-block: 0; }
+.spec { padding: 22px 16px 20px 0; border-right: 1px solid var(--rule); padding-left: 16px; }
+.spec:first-child { padding-left: 0; }
+.spec:last-child { border-right: 0; }
+.spec .v { white-space: nowrap; font-family: var(--display); font-size: clamp(28px, 3.2vw, 40px); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.spec .v small { font-size: 18px; color: var(--ink-2); margin-left: 3px; }
+.spec .k { font-size: 13px; color: var(--ink-2); margin-top: 8px; line-height: 1.35; }
+
+/* plates */
+.section-head { padding-block: 72px 8px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.section-head h2 { font-size: clamp(34px, 5vw, 48px); text-transform: uppercase; }
+.section-head .mono { color: var(--red); font-size: 14px; }
+.plate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding-block: 40px; border-top: 1px solid var(--rule); align-items: start; }
+.plate:first-of-type { border-top: 0; }
+.plate.flip .media { order: 2; }
+.plate h3 { font-size: 30px; text-transform: uppercase; margin-bottom: 14px; }
+.plate p + p { margin-top: 12px; }
+.plate ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.plate li { padding-left: 22px; position: relative; max-width: 60ch; }
+.plate li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--red); }
+.btns { font-family: var(--mono); font-size: 14px; color: var(--blue); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 8px 40px; }
+.trio figure { margin: 0; }
+.trio p { font-size: 15px; color: var(--ink-2); margin-top: 6px; }
+.trio h3 { font-size: 22px; text-transform: uppercase; margin-top: 14px; }
+
+/* install */
+.install { background: var(--sheet); border-block: 1px solid var(--rule); margin-top: 72px; }
+.install .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; padding-block: 56px; }
+.install h2 { font-size: clamp(34px, 5vw, 48px); text-transform: uppercase; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 18px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 34px; font-weight: 600; color: var(--red); line-height: 1; }
+.steps b { display: block; font-weight: 600; }
+.steps span { color: var(--ink-2); font-size: 15px; }
+
+/* revisions */
+.rev-wrap { overflow-x: auto; margin-top: 24px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .08em; }
+td:first-child { font-family: var(--mono); color: var(--red); white-space: nowrap; width: 72px; }
+.credits { padding-block: 56px 72px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px; align-items: center; }
+.credits img { width: 120px; }
+.credits p { color: var(--ink-2); font-size: 15px; }
+.credits p + p { margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .plate, .install .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .plate.flip .media { order: 0; }
+  .specs .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .spec:nth-child(3) { border-right: 0; }
+  .spec:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  .spec:nth-child(4) { padding-left: 0; }
+  .trio { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .specs .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec { border-right: 0; padding-left: 0; }
+  .spec:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .credits { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* site navigation and download buttons (GitHub Pages) */
+.site-nav { background: var(--sheet); border-bottom: 1px solid var(--rule); }
+.site-nav .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-block: 10px; }
+.site-nav .brand { font-family: var(--display); font-weight: 600; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; color: var(--ink); text-decoration: none; }
+.site-nav nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--mono); font-size: 14px; }
+.site-nav nav a { color: var(--ink-2); text-decoration: none; }
+.site-nav nav a:hover, .site-nav nav a[aria-current] { color: var(--blue); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 4px; font-family: var(--mono); font-size: 15px; text-decoration: none; border: 1px solid var(--blue); color: var(--blue); }
+.btn.primary { background: var(--blue); color: var(--paper); }
+.btn small { opacity: .8; font-size: 12px; }
+.btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+</style>
+<style>
+.man { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px; }
+.toc { position: sticky; top: 16px; align-self: start; font-family: var(--mono); font-size: 14px; }
+.toc b { display: block; color: var(--red); font-weight: 400; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; margin-bottom: 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.toc a { color: var(--ink-2); text-decoration: none; }
+.toc a:hover { color: var(--blue); }
+.doc { max-width: 760px; min-width: 0; }
+.doc h1 { font-size: clamp(40px, 6vw, 64px); text-transform: uppercase; }
+.doc h2 { font-size: clamp(28px, 4vw, 38px); text-transform: uppercase; margin: 56px 0 14px; padding-top: 14px; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
+.doc p, .doc li { max-width: 68ch; }
+.doc p { margin: 12px 0; }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li { margin: 4px 0; }
+.doc a { color: var(--blue); }
+.doc code { font-family: var(--mono); font-size: .95em; background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+.fig { margin: 24px 0 8px; max-width: 520px; }
+.fig.wide { max-width: 100%; }
+.fig .shot { width: fit-content; max-width: 100%; }
+.fig.wide .shot { background: #0e1116; }
+.doc .legend { margin: 8px 0 24px; padding: 14px 16px 14px 40px; background: var(--sheet); border-left: 3px solid #e8a12a; font-size: 15px; max-width: 520px; }
+.doc .legend li { margin: 2px 0; }
+.doc .legend li::marker { font-family: var(--mono); color: #c47f0e; font-weight: 600; }
+.tbl { overflow-x: auto; margin: 16px 0; }
+.tbl table { min-width: 0; }
+.lead2 { font-size: 18px; color: var(--ink-2); margin-top: 12px; }
+@media (max-width: 860px) { .man { grid-template-columns: minmax(0,1fr); gap: 24px; } .toc { position: static; } }
+</style>
+</head>
+<body>
+<header class="site-nav"><div class="wrap">
+  <a class="brand" href="./">SLS COLLAR</a>
+  <nav aria-label="Site">
+    <a href="./">Overview</a>
+    <a href="manual.html">Pilot manual</a>
+    <a href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe">Download setup</a>
+    <a href="https://discord.gg/FdZuYeN4kW">Discord</a>
+  </nav>
+</div></header>
+<div class="wrap man">
+  <aside class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#new-in-collar">New in SLS COLLAR 1.9.7</a></li><li><a href="#extras">Extras: Link 16, air refuelling, IFR probe</a></li><li><a href="#new-in-v1-8-6">New in v1.8.6</a></li><li><a href="#before-you-fly">Before you fly</a></li><li><a href="#power-and-start-up">Power and start-up</a></li><li><a href="#the-bezel">The bezel</a></li><li><a href="#menu-and-moving-between-pages">MENU and moving between pages</a></li><li><a href="#sa-page">SA page</a></li><li><a href="#picture-and-intc">PICTURE and INTC</a></li><li><a href="#nav-page">NAV page</a></li><li><a href="#hsi-com-nav-fpas-sms-flt-and-rwr">HSI, COM/NAV, FPAS, SMS, FLT and RWR</a></li><li><a href="#loft-page">LOFT page</a></li><li><a href="#ufcp-buttons-and-the-stp-switch">UFCP buttons and the STP switch</a></li><li><a href="#data-cartridges-drawings-and-the-dtc-planner">Data cartridges, drawings and the DTC Planner</a></li><li><a href="#using-the-dtc-planner">Using the DTC Planner</a></li><li><a href="#options-settings-and-troubleshooting">Options, settings and troubleshooting</a></li></ol></aside>
+  <article class="doc">
+    <h1>Pilot Manual 0.4.37</h1>
+    <p><strong>This is the older manual, for version 0.4.37 and the Polish cockpit.</strong> The <a href="manual.html">manual for 0.5</a> has the newer functions. The DTC Planner is explained in more detail here.</p>
+    <p>How to fly with SLS COLLAR 1.9.7 by Short Leash Systems, formerly the Vitezovi MiG-29 MFD add-on: one MFD with situational awareness, navigation, intercept, fuel, stores and RWR pages, a helmet display and optional extras, in the COLLAR Cockpit, our own MiG-29A cockpit built in reference to the Polish Air Force MiG-29A upgrade.</p>
+<p><strong>Names since 1.9.7:</strong> the controls category is now <strong>SLS COLLAR MFD</strong> (your key and HOTAS assignments stay), the Special options panel is titled "SLS COLLAR MFD", the planner is the COLLAR Planner and the example cartridges are COLLAR ROUTE 20, COLLAR FLIGHT 40 and COLLAR GCI NETWORK. Your settings stay in <code>Saved Games\DCS\Vitezovi-MFD-Addon</code>. The sections from "Before you fly" on were written for v1.8.6 and still use the old names in places.</p>
+<h2 id="new-in-collar">New in SLS COLLAR 1.9.7</h2>
+<p><strong>Setup:</strong> download <a href="https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe">SLS_COLLAR_Setup_web.exe</a> (under 1 MB) and run it with DCS closed. It is not code-signed, so Windows SmartScreen warns on the first start: "More info", then "Run anyway". It finds your DCS and Saved Games folders, downloads COLLAR and the COLLAR Cockpit and asks what to install: <strong>Full</strong>, <strong>Bolt-on only</strong> (nothing that touches the integrity check) or your own pick. Every feature carries a label: <code>IC-SAFE</code> passes the multiplayer integrity check, <code>WITH CARE</code> may be flagged by servers that check pure scripts (night vision goggles), <code>BREAKS IC</code> fails it (HUD symbols, air refuelling, IFR probe), <code>NATIVE</code> is a program file DCS loads (Link 16 overlay). The setup also asks for units, the start-up screens and the HUD style. Remove puts DCS back exactly as it was.</p>
+<p><strong>SLS Hub</strong> stays in the system tray after the setup. <em>Switches</em>: turn any feature on or off, then Apply (with DCS closed). <em>MP-safe mode</em>: one tick takes everything out that fails the integrity check, untick and it comes back. <em>Repair</em>: a DCS update or repair puts ED's files back; the hub notices it, shows an amber line and a Repair button, and puts COLLAR's changes and binds back. <em>Updates</em>: a new version is one click.</p>
+<p><strong>Helmet display:</strong> with the Special option "HMD" on, the bind <em>HMD (helmet display) on/off</em> and the visor down show heading, speed, altitude, the steerpoint, datalink contacts, your flight, SPO-15 threats and missile warnings in front of you. FPAS right keys: <code>HMD+</code> / <code>HMD-</code> brightness, <code>VISR</code> (display without the visor), <code>HMD RWR</code>, <code>HMD FLT</code>; green = on. The size is a slider in the Special options.</p>
+<p><strong>HUD symbols</strong> (a feature in the setup, off by default, breaks the integrity check): COLLAR's symbols on the MiG-29A's own HUD. The bind <em>HUD style</em> steps STOCK / ADD / REPLACE in flight, <em>HUD declutter</em> full / reduced / minimum. NAV steerpoint, ILS with the gear down (decluttered landing HUD), heading tape, speed and altitude, vertical speed arc, air-to-air lock marker, radar contacts and launch zone, and an air-to-ground CCIP / CCRP sight for gun, rockets and bombs (binds <em>HUD A-G: release / designate</em> and <em>HUD A-G: CCIP / CCRP steerpoint</em>).</p>
+<p><strong>SA page:</strong> airfields with runway lines and names and steerpoint names (bind <em>SA names on/off</em>); mission editor drawings (GEO key: ALL, DTC only, OFF); right 4 height-difference labels, right 5 SPO-15 threats on the SA page, and with the SPO-15 powered its ABOVE / BELOW lamps and signal-strength ring left of the heading box. The target box shows the aircraft type and the height difference; while slewing, the cursor's lat / long. Your own radar's contacts are part of the picture. SA cursor binds (up / down / left / right; press short = EXP, hold = MARK); stepping the range keeps the cursor on its contact.</p>
+<p><strong>Other pages:</strong> RWR page and helmet display warn of missiles in the air (Special option "RWR missile warnings"). HSI page: ILS-style bars on the attitude ball for the runway end you are lined up with (bottom 2 <code>ILS</code>). MENU bottom 2 <code>TRUE / MAG</code>. FLT: up to eight members with place numbers, you in the list, <code>UP</code> to reorder, help lines. COM: R-862 channels learnt from the jet's radio (<code>LEARN</code>), UFCP keys 5 / 6 for the SRS UHF radio and 9 / 10 for SRS VHF. BINGO and ALT MAX / MIN banners red and blinking. Key backlight for the UFCP and MFD keys, and a key click. HSI and LOFT pages update 60 times a second.</p>
+<p><strong>Fixes since v1.8.6:</strong> speed on the HSI page read low at high Mach; RWR rear left and right were mirrored (RWR page and SA); RWR page now 20 updates a second; RSBN channel on NAV was one too high; steerpoints picked with the STP switch or the NAV panel now sequence on by themselves; the COM page shows the radio presets of the cartridge stored with your jet in the mission.</p>
+<p><strong>New Special options</strong> (Options &gt; Special &gt; MIG-29AM &gt; SLS COLLAR MFD): HMD and its size, RWR missile warnings, Real MFI-55 cursor (a dark arrow on the SA page instead of the square), Aggressor / Red Flag (kill marks, KNOCK IT OFF and script messages on the MFD).</p>
+<h2 id="extras">Extras: Link 16, air refuelling, IFR probe</h2>
+<p>Three extras since setup 0.4.1, each a tick on the setup's Extras page and a switch in SLS Hub. A new install with Full has them on; after an update from 0.4.0 they stay off until you tick them. Each one needs the one before it.</p>
+<p><strong>Link 16 overlay</strong> (<code>NATIVE</code>): friendly Link 16 tracks and your flight's fuel on the MFD, read from DCS's own Link 16. On servers that block the export the SA and FLT pages still get the friendly picture (an AWACS on the net helps); your own jet's data always comes from the export. It is a program file (DLL) that DCS loads from Saved Games; it changes nothing in the DCS folder, but some antivirus tools ask about it. A DCS update can stop it working until COLLAR is updated; SLS Hub then offers the update.</p>
+<p><strong>Air-to-air refuelling</strong> (<code>BREAKS IC</code>, needs the overlay): the MiG-29A takes fuel from probe-and-drogue tankers such as the Il-78. Call the tanker on the radio menu like in any probe-equipped jet, wait to be cleared in, fly the probe into the basket and hold position. Fuel flows at about 900 kg a minute, into the internal tanks first and then into the centreline tank, and you hear the tanker's call when you are full. It changes ED's files in the DCS folder, so it fails the integrity check.</p>
+<p><strong>Fixed IFR probe</strong> (<code>BREAKS IC</code>, needs air refuelling): the refuelling probe as a 3D model on the left forward fuselage, brown front tube and bare alloy rear tube. It hangs on its own station <strong>IFR</strong>: load it in the mission editor or the rearm window. Refuelling works with or without it.</p>
+<p><strong>On strict servers:</strong> tick MP-safe mode in SLS Hub (DCS closed). It takes air refuelling, the IFR probe and the HUD symbols out and puts them back when you untick it. The overlay may stay.</p>
+<h2 id="new-in-v1-8-6">New in v1.8.6</h2>
+<p><strong>Night vision goggles:</strong> ED's MiG-29A has none; tick Options &gt; Special &gt; MIG-29AM &gt; "Night vision goggles" and they are there from the next mission you load. Bind them in the <strong>Vitezovi MFD</strong> controls (now <strong>SLS COLLAR MFD</strong>) (on/off, gain up, gain down). The switch is off again at every DCS start and the add-on puts ED's cockpit files back when DCS closes. Servers that check "pure scripts" flag you for the rest of that DCS session once the goggles were in, so restart DCS with the switch off before joining one.</p>
+<p><strong>NVG mode and brightness:</strong> MENU left 5 <code>NVG</code> takes the MFD, the UFCP and the radio display down to 30 % of the lowest brightness (<code>nvg_light</code>); BRT up or DAY ends it. The UFCP and the radio display now dim together with the MFD (<code>ufcp_follow_brightness = false</code> turns that off).</p>
+<p><strong>SA page:</strong> while the radar switch is ON, the radar's ±60° cone, split into left / centre / right by dotted lines at ±30° (<code>rdr_cone = false</code>: off). The cone is as long as the radar's actual range from the mode knob (lower knob on the radar panel): 100 km normal, 10 km vertical scan, 150 km head-on, 50 km pursuit, with the range ("100KM") on a label just inside the arc. Decentred (DCTR), the range ring sits higher and covers 1.5 times the range at the same scale (80 KM becomes 120 KM), so it shows how far ahead you actually see. Your own missiles in flight get a symbol on their course and the seconds to the contact they fly at ("23S"; <code>msl_show = false</code>: off). Contact symbols are 45 % bigger, hostiles a red diamond turned with their course, labels in two lines ("A5.5 R12" / "M0.72") in a thicker font (<code>contact_style = "old"</code>: the old look). The target box bottom right is 15 % bigger and bold: bearing / range first, then altitude and Mach, then bullseye. At SYM 1 the airfields of the map with their runway direction (<code>sa_airfields = false</code>: off). The datalink picture uses a radar range per aircraft type.</p>
+<p><strong>HSI page:</strong> flight instruments on top (speed tape, attitude with a flight path marker, altitude tape, 60 updates a second) and the HSI under them (<code>hsi_layout = "old"</code>: the old page). Right 2 / 3 <code>ALT MAX</code> / <code>ALT MIN</code>: type an altitude on the UFCP keypad; crossing it shows a warning on every page and on the UFCP for 8 seconds. Right 4 <code>FD</code>: flight director bars to the active steerpoint and the altitude you had. Right 5 <code>RAD ALT</code>, bottom 1 <code>IAS / TAS</code>. CRS now follows the route leg (<code>LEG</code>); a typed CRS or STP holds your own (<code>SET</code>).</p>
+<p><strong>COM/NAV and cartridges:</strong> the DTC Planner's RADIOS tab has 20 VHF and 20 UHF presets for SRS radios 2 and 3, loaded with the cartridge. Right 3 <code>SQK</code> + 4 digits sets the SRS squawk, right 4 <code>IDNT</code> sends IDENT.</p>
+<p><strong>Also:</strong> Cyrillic SPO-15 letters on the RWR page (<code>rwr_cyrillic = false</code>: Latin). MENU bottom left <code>KM/M</code> switches units in flight. The UFCP COM key opens COM/NAV and the circle key a repeater of the jet's HDD; pressing either again goes back. LOFT updates 60 times a second, NAV 20. The pages are lighter on DCS (about 17 % fewer pieces).</p>
+<h2 id="before-you-fly">Before you fly</h2>
+<p><strong>Install:</strong> the setup does it all (see <a href="#new-in-collar">New in SLS COLLAR</a>): it installs COLLAR and the COLLAR Cockpit, builds the map textures, adds the binds and removes it all again, and SLS Hub repairs the install after a DCS update. You only need the DCS MiG-29A Fulcrum module. In DCS, Options &gt; Special &gt; COLLAR Cockpit switches the cockpit on or off.</p>
+<p><strong>Units:</strong> the MFD uses the units you chose for the jet itself, Options &gt; Special &gt; MiG-29 &gt; Avionics Units: Imperial gives NM, feet, knots and pounds, Metric (Native) km, metres, km/h and kg. See <a href="#options-settings-and-troubleshooting">Options, settings and troubleshooting</a> to set it for the MFD alone.</p>
+<p><strong>HOTAS binds:</strong> the setup adds every MFD and UFCP button to the MiG-29's own controls: Options &gt; Controls &gt; MiG-29, category <strong>SLS COLLAR MFD</strong> (<strong>Vitezovi MFD</strong> before 1.9.7; 78 controls with SA cursor, SA names, HMD and HUD binds: POWER, all bezel buttons, BRT, DAY / NIGHT, SYM, the UFCP keypad, MRK / DIR / NAV, the STP switch, the other UFCP buttons, SRS radio 2 / 3 channel and volume up / down, and night vision goggles on/off and gain up / down). A bind does exactly what a click on the button does. A DCS update or repair takes them out of the list again: SLS Hub notices it and Repair puts them back; your own assignments come back with them.</p>
+<p><strong>Test missions</strong> (installed to <code>Saved Games\DCS\Missions</code>):</p>
+<ul>
+<li><code>MiG29_DL_Test_Flight.miz</code>: four MiG-29 slots at Kutaisi plus dynamic spawn.</li>
+<li><code>MiG29_RWR_Test.miz</code>: air start with a full load, an SA-6 site and an armed Su-27, for the RWR and stores pages.</li>
+</ul>
+<h2 id="power-and-start-up">Power and start-up</h2>
+<p>The MFD runs on the jet's DC power and has its own power button: the top-left rocker on the bezel, labelled PWR.</p>
+<ul>
+<li><strong>On:</strong> press PWR once. It needs jet power (battery switch on, or a generator running).</li>
+<li><strong>Off:</strong> hold PWR until the "DISPLAY POWER OFF" bar is full (2 seconds) and it reads RELEASE TO SWITCH OFF, then let go: the display switches off when you release. Let go before the bar is full and nothing happens.</li>
+<li><strong>Hot start and air start:</strong> the MFD is already on.</li>
+<li><strong>Cold start:</strong> the screen stays dark until the battery is on and you press PWR.</li>
+<li><strong>UFCP:</strong> comes on with the Aircraft Systems Supply switch on the System Power Panel (battery or ground power on first). It takes a few seconds to come on and to go off.</li>
+</ul>
+<figure class="fig"><div class="shot"><a href="img/m_hold.png" title="Open full size"><img src="img/m_hold.png" alt="Holding PWR: the DISPLAY POWER OFF bar fills, annotated with numbered markers" loading="lazy"></a></div><figcaption>Holding PWR: the DISPLAY POWER OFF bar fills</figcaption></figure>
+
+<ol class="legend">
+<li>Shown while you hold PWR; the bar fills over 2 seconds. When it is full it reads RELEASE TO SWITCH OFF, and the display switches off when you let go.</li>
+<li>Let go before it is full and nothing happens.</li>
+</ol>
+<p><strong>The start-up (about 16 seconds)</strong></p>
+<ol>
+<li>Screen test: a short flash, then a test grid with grey steps.</li>
+<li>Boot ROM: the display's own hardware check in small text.</li>
+<li>Software boot log: each check ticks in with its boot clock, then a loading bar.</li>
+<li>Squadron badge with the program version and a start-up bar.</li>
+<li>BUILT-IN TEST checklist: every line goes from IN TEST to GO (white) or NO-GO (red). The right column shows real values: DC volts, your latitude and longitude (the nav alignment), datalink tracks, SPO-15, stations and the number of cartridges. Bottom-centre SKIP shows the result at once.</li>
+<li>SELECT CARTRIDGE: see below. Then the MENU page.</li>
+</ol>
+<p>NO-GO lines are information, not faults of the add-on: NAV / POSITION without a position, DATALINK RECEIVER without datalink packets (export off on a server, for example), GCI / BULLSEYE without a bullseye in the mission.</p>
+<figure class="fig"><div class="shot"><a href="img/m_bit.png" title="Open full size"><img src="img/m_bit.png" alt="The BUILT-IN TEST checklist, annotated with numbered markers" loading="lazy"></a></div><figcaption>The BUILT-IN TEST checklist</figcaption></figure>
+
+<ol class="legend">
+<li>Test mode and the add-on's version.</li>
+<li>Check box: tick = GO, red cross = NO-GO, amber square = running now, empty = still waiting.</li>
+<li>Result of each line.</li>
+<li>A NO-GO line (here: no datalink packets yet).</li>
+<li>The line being tested right now.</li>
+<li>Your position from the nav alignment, latitude and longitude.</li>
+<li>Summary: lines passed and failed.</li>
+<li>SKIP: show the whole result at once.</li>
+</ol>
+<p><strong>Choosing a cartridge</strong></p>
+<p>The cartridges for the current map are listed as cards. The selected card is gold, with a preview of its route, points and drawings on the right and what it holds below (flight members, radio presets, waypoints, airfields, RSBN, drawings).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left 2 UP / left 3 DOWN</td>
+<td>Select a cartridge</td>
+</tr>
+<tr>
+<td>Bottom centre LOAD</td>
+<td>Load the selected cartridge</td>
+</tr>
+<tr>
+<td>Right 1 MSN</td>
+<td>Use the mission plan instead</td>
+</tr>
+<tr>
+<td>Right 5 NONE</td>
+<td>No flight plan</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><div class="shot"><a href="img/m_dtc.png" title="Open full size"><img src="img/m_dtc.png" alt="SELECT CARTRIDGE, annotated with numbered markers" loading="lazy"></a></div><figcaption>SELECT CARTRIDGE</figcaption></figure>
+
+<ol class="legend">
+<li>Your aligned position.</li>
+<li>The cartridges for this map, one card each, with points, flight members and GEO when it has drawings.</li>
+<li>The selected cartridge: gold, with the pointer.</li>
+<li>Preview of its route (white), points (blue) and drawings (pink).</li>
+<li>More cartridges below; UP and DOWN scroll to them.</li>
+<li>What it holds: flight members, radio presets, waypoints / airfields / RSBN, drawings.</li>
+<li>UP (L2).</li>
+<li>DOWN (L3).</li>
+<li>LOAD (bottom centre): load the selected cartridge.</li>
+<li>MSN (R1): use the mission plan.</li>
+<li>NONE (R5): no flight plan.</li>
+</ol>
+<p>You can change cartridges later on the NAV page (right 1 LOAD).</p>
+<p><strong>Power cuts</strong></p>
+<ul>
+<li>Under 1.5 seconds: the screen goes dark and comes back on the same page.</li>
+<li>1.5 to 30 seconds: the start-up runs again without the cartridge choice; your plan, route edits and steerpoint stay.</li>
+<li>30 seconds or more (engines and battery off for a rearm, for example): with PWR still on, the full start-up runs again as soon as power returns, cartridge choice included.</li>
+</ul>
+<h2 id="the-bezel">The bezel</h2>
+<p><strong>The five controls that never change</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Where</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PWR</td>
+<td>Top-left rocker</td>
+<td>Press = on; hold 2 s, then release = off</td>
+</tr>
+<tr>
+<td>MENU</td>
+<td>Bottom centre</td>
+<td>Back to the MENU page from any page</td>
+</tr>
+<tr>
+<td>BRT</td>
+<td>Top-right rocker</td>
+<td>Left click brighter, right click darker</td>
+</tr>
+<tr>
+<td>SYM</td>
+<td>Bottom-left rocker</td>
+<td>SA page declutter: left click less, right click more</td>
+</tr>
+<tr>
+<td>D/N</td>
+<td>Bottom-right switch</td>
+<td>Left click day, right click night colours</td>
+</tr>
+</tbody>
+</table></div>
+<p>Everything else changes with the page: read the label printed beside a button before you press it. Buttons with no label do nothing on that page.</p>
+<h2 id="menu-and-moving-between-pages">MENU and moving between pages</h2>
+<p>The MENU page (squadron badge, fuel and datalink status at the bottom) is the hub: every page is one button away, and the bottom-centre button brings you back to it from anywhere.</p>
+<figure class="fig"><div class="shot"><a href="img/m_menu.jpg" title="Open full size"><img src="img/m_menu.jpg" alt="The MENU page in the cockpit, annotated with numbered markers" loading="lazy"></a></div><figcaption>The MENU page in the cockpit</figcaption></figure>
+
+<ol class="legend">
+<li>PWR rocker: press = on, hold 2 s and release = off.</li>
+<li>Left page buttons (SA, PIC, NAV, HSI, COM/NAV).</li>
+<li>Right page buttons (FPAS, SMS, FLT, RWR, LOFT).</li>
+<li>Page title.</li>
+<li>Status line: fuel and datalink state.</li>
+<li>MENU (bottom centre): back to this page from anywhere.</li>
+<li>Brightness rocker.</li>
+<li>SYM rocker (symbol brightness).</li>
+<li>D/N switch: day / night colours.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Left</th>
+<th>Page</th>
+<th>Right</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SA</td>
+<td>1</td>
+<td>FPAS (fuel and engines)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>NAV</td>
+<td>2</td>
+<td>SMS (stores)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HSI</td>
+<td>3</td>
+<td>FLT (your flight)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>COM/NAV</td>
+<td>4</td>
+<td>RWR</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Bottom centre (MENU):</strong> to the MENU from any page. Pressed on the MENU, it takes you back to the page you came from.</li>
+<li><strong>UFCP NAV button:</strong> straight to the NAV page; again = back.</li>
+<li><strong>SA page right 2 PIC:</strong> the PICTURE page.</li>
+<li><strong>MISSILE LAUNCH and BINGO FUEL</strong> alerts show on every page.</li>
+</ul>
+<h2 id="sa-page">SA page</h2>
+<p>The SA page is a heading-up picture around your jet in the style of the F-15 SIT page: datalink contacts, ground threats, your route, markpoints and the cartridge's drawings, optionally over DCS's own charts.</p>
+<figure class="fig"><div class="shot"><a href="img/m_sa.png" title="Open full size"><img src="img/m_sa.png" alt="SA page with INTC running, annotated with numbered markers" loading="lazy"></a></div><figcaption>SA page with INTC running</figcaption></figure>
+
+<ol class="legend">
+<li>H1–H5: cursor to the nearest to 5th nearest hostile contact on the page.</li>
+<li>Heading tape: your heading boxed under the caret, numbers every 10° (04 = 040). While INTC runs, the diamond on it is the heading to steer (amber at the end = more than 25° to turn).</li>
+<li>Your own bullseye position (BE bearing/range).</li>
+<li>Range scale. Its unit (KM or NM) goes for every distance on the page.</li>
+<li>Active steerpoint: name, bearing and range.</li>
+<li>Your jet.</li>
+<li>Cursor box on a contact.</li>
+<li>SA-11 threat ring.</li>
+<li>Route waypoints.</li>
+<li>INTC meeting point (X).</li>
+<li>INTC readouts: heading, time and range to the meeting point.</li>
+<li>Bearing and range from you to the cursor.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left 1 FPL</td>
+<td>Flight plan route on / off</td>
+</tr>
+<tr>
+<td>Left 2 DCTR / CNTR</td>
+<td>Move your jet low on the screen to see further ahead, and back. Decentred, the range ring and readout cover 1.5 times the range (80 KM becomes 120 KM)</td>
+</tr>
+<tr>
+<td>Left 3 / 4 RNG + / -</td>
+<td>Range 20, 40, 80, 160, 320 km</td>
+</tr>
+<tr>
+<td>Left 5 NEXT</td>
+<td>Cursor to the nearest contact, then the next one</td>
+</tr>
+<tr>
+<td>Top H1 to H5</td>
+<td>Cursor to the nearest to 5th nearest hostile</td>
+</tr>
+<tr>
+<td>Right 1 GEO</td>
+<td>Cartridge drawings shown (white) / hidden (grey); no label = none</td>
+</tr>
+<tr>
+<td>Right 2 PIC</td>
+<td>PICTURE page</td>
+</tr>
+<tr>
+<td>Right 3 INTC</td>
+<td>Intercept steering on / off (green while on)</td>
+</tr>
+<tr>
+<td>Bottom 1 MARK / 2 DEL</td>
+<td>Drop a markpoint / delete the newest</td>
+</tr>
+<tr>
+<td>Bottom 4 EXP / NORM</td>
+<td>Expanded view around the cursor's contact</td>
+</tr>
+<tr>
+<td>Bottom 5 MAP</td>
+<td>Moving map: MAP, MAP DIM, MAP DARK, OFF (when enabled in Options)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reading it</strong></p>
+<ul>
+<li>Colours: green friendly, red hostile, yellow unknown, cyan your flight. Lines from contacts show where they are heading.</li>
+<li>Top left: your bearing and range from the bullseye. Top right: range scale and the active steerpoint (TO ...). An amber NO DL or DL OFF appears there only when the datalink is missing.</li>
+<li>Bottom right: the datablock of the contact under the cursor (bearing / range from you and from the bullseye, altitude, type).</li>
+<li>Red rings are ground threats seen over the datalink.</li>
+</ul>
+<p><strong>Cursor:</strong> jump to contacts with H1 to H5 (nearest to 5th nearest hostile) or NEXT.</p>
+<p><strong>EXP:</strong> zooms around the contact or SAM under the cursor (else the cursor point, else your jet) and follows a contact you picked. RNG + / - inside EXP zooms only the expanded view; NORM brings back your normal range, and the next EXP comes back at the zoom you used last.</p>
+<p><strong>Declutter (SYM rocker, bottom left):</strong> left click less, right click more, five steps: 1 FULL, 2 GROUP, 3 ALT only, 4 CLEAN (no labels, no route), 5 MIN (contacts and threats only). On 2 and 3, contacts of one colour on top of each other share one label ("3X 8 .81"), and a label that would cover another moves beside or under its symbol.</p>
+<p><strong>Markpoints:</strong> MARK (or the UFCP MRK button) drops one at the cursor, or under the jet when the cursor is off. Up to 5. They appear on FPAS as places to go home to.</p>
+<p><strong>Moving map:</strong> on by default; switch it in Options (see the last section). Charts exist for Caucasus, Syria, Persian Gulf, Sinai, Iraq, Afghanistan, Nevada, Mariana Islands, Marianas WWII, South Atlantic, Germany Cold War and Kola.</p>
+<p><strong>Sharpest chart near the spawn point (v1.8.5 update, 16 Nov 2026):</strong> the sharpest chart layer, shown only at the smallest range, is loaded within 300 km of where you spawn; further away that range shows the next coarser chart. This keeps the cockpit loading fast on big maps (Afghanistan: about 100 map textures instead of 257; loading all of them could hang the loading screen). Setting <code>map_gen_radius_km</code> (default 300, 0 = load the whole map as before).</p>
+<p><strong>Heading tape (v1.8.1):</strong> F/A-18 style, ±25° under the H1–H5 labels, on the SA page all the time (not at SYM 5 / MIN) and on the RWR page. settings.lua <code>hdg_tape = false</code> shows it on the SA page only during INTC; <code>rwr_hdg_tape = false</code> turns it off on the RWR page.</p>
+
+<p><strong>Map dimming (v1.8.0):</strong> the MAP button (bottom right) steps the moving map MAP, MAP DIM, MAP DARK, OFF and back to MAP; the step shows for a moment at the top of the MFD. Only the chart gets darker, the symbols stay as they are. With the D/N switch at N the chart is a little darker still. Settings: <code>map_dim_steps</code> (default <code>{0, 3, 6}</code>, tenths of black over the chart) and <code>map_dim_night</code> (default 2).</p>
+<p><strong>Map textures (v1.7.8):</strong> <code>INSTALL.bat</code> offers to join DCS's chart tiles of each map you have into a few big textures (it shows size and time per map and asks yes or no). With them the whole map shows at every range and the MFD page stays light. Answer no and the MFD uses DCS's own small tiles, only around where you fly; run <code>INSTALL.bat</code> again any time to build them, and again after a DCS update that changes the charts.</p>
+<p><strong>EWR picture (v1.7.8):</strong> servers that block export (the SA page shows NO DL) but send "EWR | Picture Report" and "EWR | Friendly Picture Report" text messages: the add-on reads those and draws their aircraft on the SA page, hostiles red and friendlies as friendlies, placed by bearing and range from your jet. Between reports they move along the reported heading and speed; a report is shown for 3 minutes or until the next one, and only while there is no datalink picture. Since v1.8.0 reports in metric units (km, m, km/h) are read too.</p>
+<h2 id="picture-and-intc">PICTURE and INTC</h2>
+<p>Both are advisory and live only on the MFD: they read what the jet and the datalink already know and never touch the autopilot, HUD, radar or weapons.</p>
+<p><strong>PICTURE (SA page right 2)</strong></p>
+<p>The contacts grouped into formations, up to five groups, nearest first. Each row shows the group, BULLS (from the bullseye) or BRAA (from you), altitude, size and type, and aspect: HOT, FLANK, BEAM or DRAG with its direction. The selected group's call is written out (for example "BULLS 045/62, 8000, HOT, HOSTILE, 2 SHIP F-16.") above a small north-up plot.</p>
+<figure class="fig"><div class="shot"><a href="img/m_pic.png" title="Open full size"><img src="img/m_pic.png" alt="PICTURE page, annotated with numbered markers" loading="lazy"></a></div><figcaption>PICTURE page</figcaption></figure>
+
+<ol class="legend">
+<li>Group count and the call format.</li>
+<li>SHOW filter in use.</li>
+<li>Group table.</li>
+<li>Selected group (boxed).</li>
+<li>The call written out, ready to read on the radio.</li>
+<li>Plot of the groups.</li>
+<li>Plot range.</li>
+<li>GRP buttons (R1–R5): pick a group.</li>
+<li>CALL (L2).</li>
+<li>INTC (L4): intercept the selected group.</li>
+<li>SA (L5).</li>
+<li>RNG+ (B1).</li>
+<li>AUTO (B4).</li>
+<li>SHOW / ALL (B5).</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right 1 to 5</td>
+<td>Select a group</td>
+</tr>
+<tr>
+<td>Left 2 CALL BULL / BRAA</td>
+<td>Call format, and the plot's centre: bullseye or your jet</td>
+</tr>
+<tr>
+<td>Left 4 INTC</td>
+<td>Start intercept steering on that group, back to SA</td>
+</tr>
+<tr>
+<td>Left 5 SA</td>
+<td>Back to SA with the cursor on that group</td>
+</tr>
+<tr>
+<td>Bottom 1 / 2</td>
+<td>Plot range + / - (25 to 400 km)</td>
+</tr>
+<tr>
+<td>Bottom 4 AUTO</td>
+<td>Plot range that fits all groups</td>
+</tr>
+<tr>
+<td>Bottom 5 SHOW</td>
+<td>Hostile / friendly / all (hostile red, friendly green)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>INTC intercept steering (SA page right 3)</strong></p>
+<p>Starts on the contact under the cursor, else the nearest hostile (or from PICTURE left 4). Press INTC again to stop.</p>
+<ul>
+<li><strong>Heading tape</strong> at the very top: put the green diamond under the centre mark to fly the collision course (CC). Amber at the end of the tape = more than 20 degrees to turn.</li>
+<li><strong>On the scope:</strong> a yellow X where you will meet, dashed lines from you and from the target to it, a white ring on the target (amber = track lost).</li>
+<li><strong>Bottom right</strong> (in place of the cursor datablock): target and aspect, CC and time to X, bearing / range / altitude, closure, and fuel at X (amber or red against your FPAS bingo).</li>
+<li><strong>TAIL CHASE:</strong> the target is faster and running, so there is no collision course; the diamond points at the target.</li>
+</ul>
+<h2 id="nav-page">NAV page</h2>
+<p>NAV steers you along the cartridge's route: put the green diamond on the centre mark and you fly the command heading (CMD) that keeps you on the planned leg.</p>
+<figure class="fig"><div class="shot"><a href="img/m_nav.png" title="Open full size"><img src="img/m_nav.png" alt="NAV page, annotated with numbered markers" loading="lazy"></a></div><figcaption>NAV page</figcaption></figure>
+
+<ol class="legend">
+<li>Name of the loaded plan.</li>
+<li>Current steerpoint.</li>
+<li>Bearing and range to it.</li>
+<li>Direction and cross-track error.</li>
+<li>Steering diamond (CMD): fly it to the centre.</li>
+<li>Centre mark.</li>
+<li>Commanded heading.</li>
+<li>Route list.</li>
+<li>Time-on-target line.</li>
+<li>SEQ AUTO: steerpoints step on by themselves.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Left</th>
+<th>Does</th>
+<th>Right</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 PREV</td>
+<td>Previous steerpoint</td>
+<td>1 LOAD</td>
+<td>Choose a cartridge, MSN or OFF</td>
+</tr>
+<tr>
+<td>2 NEXT</td>
+<td>Next steerpoint</td>
+<td>2 TOT</td>
+<td>Set a time on target (UFCP keypad)</td>
+</tr>
+<tr>
+<td>3 AUTO / MAN</td>
+<td>Automatic or manual sequencing</td>
+<td>3 PT</td>
+<td>Move the TOT cursor along the route</td>
+</tr>
+<tr>
+<td>4 DIR</td>
+<td>Fly direct from where you are</td>
+<td>4 CLR</td>
+<td>Remove the TOT under the cursor</td>
+</tr>
+<tr>
+<td>5 RTE</td>
+<td>Pick the route to fly</td>
+<td>5 RSBN / TOT</td>
+<td>Swap the bottom block</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bottom 1 ADD adds a typed-in waypoint, bottom 2 DEL deletes the active steerpoint and bottom 4 EDIT opens the route editor.</p>
+<p><strong>Top block:</strong> the selected steerpoint and its note, bearing and range, time to go and ETA, the leg course (DTK) or DIR, cross-track error and the steering bar. Off the leg, CMD brings you back onto it at up to 45 degrees. All bearings are true (T) and match the SA page, HSI and UFCP.</p>
+<p><strong>Route list:</strong> the route you fly (the cartridge's route with your edits) plus its airfields, with bearing and distance from the jet and the ETA along the route. PREV / NEXT, AUTO and the UFCP STP switch step through every point, typed-in ones included.</p>
+<p><strong>Which steerpoint is active:</strong> whatever you used last wins between PREV / NEXT, the UFCP STP switch and the jet's NAV panel WP-A/D buttons. In AUTO the next point is taken when you are within 3 km or have passed abeam.</p>
+<p><strong>Time on target</strong></p>
+<ol>
+<li>Right 3 PT moves the cursor (&lt;) to the point.</li>
+<li>Right 2 TOT, then type the time on the UFCP keypad as HHMMSS (or HHMM, then ENT). Mission time, as on the cockpit clock.</li>
+<li>Set as many TOTs as you like; each leg between two TOTs gets its own speed.</li>
+<li>Fly the cyan caret (your ground speed) into the green box (speed needed). The THEN line shows the next leg's speed.</li>
+</ol>
+<p>Fuel at the TOT point and at the last steerpoint turns amber when it is below bingo or reserve. Ground speed needs about 2 seconds after opening the page.</p>
+<p><strong>Member routes (RTE, left 5)</strong></p>
+<p>One cartridge can hold every flight member's route: in DCS's DTC editor, start a point's note with member numbers ("1 IP", "12 TGT", "1234 RV"; untagged = everyone). Tags are the digits 1–5, each once, followed by a space or the end of the note; 5 is the planner's X column. A note like "250 KTS" stays a name.</p>
+<ul>
+<li>Left 1 to 4: member 1 to 4's route.</li>
+<li>Right 1 to 5: add or remove that point by hand; the number in [ ] is its place in the route.</li>
+<li>Bottom 1 / 2 page, bottom 4 CLR, bottom 5 ALL, left 5 DONE.</li>
+</ul>
+<p>Picking a different route clears TOTs and your edits. DONE without a change keeps them.</p>
+<p><strong>Typed-in waypoints</strong></p>
+<ul>
+<li>Bottom 1 ADD = latitude / longitude entry; ADD again = MGRS; a third time = cancel. CLR deletes the last digit.</li>
+<li>Lat / long: 13 digits DDMMmm DDDMMmm, for example 4155850415172 = N 41 55.85 E 041 51.72. N/S and E/W come from where the jet is.</li>
+<li>MGRS: easting and northing in the jet's own 100 km square (shown on the line), 10 digits, or 4 / 6 / 8 digits then ENT.</li>
+<li>The point goes in after the selected steerpoint and is flown to directly.</li>
+<li>Bottom 2 DEL deletes the active steerpoint: a typed-in point or one from the cartridge.</li>
+</ul>
+<p><strong>Editing the route (EDIT, bottom 4)</strong></p>
+<figure class="fig"><div class="shot"><a href="img/m_edit.jpg" title="Open full size"><img src="img/m_edit.jpg" alt="EDIT page in the cockpit" loading="lazy"></a></div><figcaption>EDIT page in the cockpit</figcaption></figure>
+
+<p>The route you fly is your own copy of the cartridge (or mission) route. EDIT changes that copy with its own cursor, so the active steerpoint stays while you edit en route. The <code>.dtc</code> file is never changed: LOAD (even the same cartridge), a different route on RTE or a mission restart start from the cartridge again. A short power cut keeps your edits.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right 1 to 5</td>
+<td>Put the cursor (green) on that point</td>
+</tr>
+<tr>
+<td>Bottom 1 PREV / 2 NEXT</td>
+<td>Page before / after (5 points a page)</td>
+</tr>
+<tr>
+<td>Left 1 MV UP / 2 MV DN</td>
+<td>Move the point one place earlier / later</td>
+</tr>
+<tr>
+<td>Left 3 POS</td>
+<td>New position for the point: lat / long, POS again = MGRS, a third time = cancel</td>
+</tr>
+<tr>
+<td>Left 4 ADD</td>
+<td>New point after the cursor (same entry)</td>
+</tr>
+<tr>
+<td>Bottom 4 DEL</td>
+<td>Press twice: delete the point under the cursor</td>
+</tr>
+<tr>
+<td>Bottom 5 STP</td>
+<td>Fly to the point under the cursor</td>
+</tr>
+<tr>
+<td>Left 5 DONE</td>
+<td>Back to NAV</td>
+</tr>
+</tbody>
+</table></div>
+<p>The top lines show the cursor point's name, MGRS and lat / long; the active steerpoint is cyan with STP, and moved points get a <code>*</code>. TOTs stay with their points when you move them.</p>
+<p><strong>RSBN view (right 5):</strong> the cartridge's RSBN 1 to 3 and the nearest map stations with bearing and range, NO RX beyond the radio horizon, and the jet's RSBN channel in green.</p>
+<h2 id="hsi-com-nav-fpas-sms-flt-and-rwr">HSI, COM/NAV, FPAS, SMS, FLT and RWR</h2>
+<p><strong>HSI (MENU left 3):</strong> a NATO-style HSI with heading bug, course and TACAN. Under the rose: the steerpoint and the next two route points with bearing, distance and ETA, as on the NAV list.</p>
+<ul>
+<li>Left 1 HDG, 2 CRS, 3 TCN: type the value on the UFCP keypad; ENT applies, CLR deletes.</li>
+<li>Left 4: course to the active steerpoint. Left 5: heading bug to your present heading.</li>
+<li>Right 1 TCN OFF: switches the TACAN pointer off again (shown while a channel is set).</li>
+</ul>
+<figure class="fig"><div class="shot"><a href="img/m_hsi.png" title="Open full size"><img src="img/m_hsi.png" alt="HSI page, annotated with numbered markers" loading="lazy"></a></div><figcaption>HSI page</figcaption></figure>
+
+<ol class="legend">
+<li>Steerpoint bearing and range.</li>
+<li>TACAN state (OFF here).</li>
+<li>Heading readout.</li>
+<li>Heading bug.</li>
+<li>Course arrow and deviation bar.</li>
+<li>Steerpoint bearing pointer (green).</li>
+<li>HDG and CRS readouts.</li>
+<li>Steerpoint (green) and the next two route points: bearing, distance, ETA.</li>
+<li>HDG (L1): set the heading bug.</li>
+<li>CRS (L2): set the course.</li>
+<li>TCN (L3): TACAN on / off.</li>
+<li>STP (L4): set the course to the steerpoint.</li>
+<li>SYNC (L5): put the bug on your current heading.</li>
+</ol>
+<p><strong>COM/NAV (MENU left 4):</strong> the R-862 channel and frequency, the 20 presets (channels 0 to 19), RSBN / ILS / ADF / GCI channels and the nearest RSBN / PRMG stations. The R-862 is read only: the MiG-29 keeps its own preset frequencies. Since v1.8.5 the page also tunes SRS radios 2 (VHF) and 3 (UHF), see below.</p>
+<figure class="fig"><div class="shot"><a href="img/m_comnav.png" title="Open full size"><img src="img/m_comnav.png" alt="COM/NAV page, annotated with numbered markers" loading="lazy"></a></div><figcaption>COM/NAV page</figcaption></figure>
+
+<ol class="legend">
+<li>Radio channel and frequency.</li>
+<li>Preset table.</li>
+<li>Current channel (amber).</li>
+<li>RSBN, ILS, ADF and GCI settings.</li>
+<li>Nearest stations.</li>
+</ol>
+<p><strong>SRS radios 2 and 3 (v1.8.5):</strong> in SRS the MiG-29 has three radios: radio 1 is the R-862 (SRS reads it from the cockpit), radio 2 is a VHF AN/ARC-186 (116.000–151.975) and radio 3 a UHF AN/ARC-164 (225.000–399.975). Radios 2 and 3 have no panel in the jet, so the COM/NAV page tunes them in SRS through its UDP command port (9040, the SRS client default). The three lines under the title show all three radios.</p>
+<ul>
+<li>Top 1 / 2 / 3 (R-862 / VHF / UHF): whose 20 presets the table shows (green). The R-862 stays read-only.</li>
+<li>On VHF or UHF: left 1 / 2 CH+ / CH− step the channel and tune SRS; left 3 / 4 VOL+ / VOL− set its SRS volume in 5 % steps (80 % at the start).</li>
+<li>Left 5 EDIT: type the selected channel's frequency on the UFCP keypad. The point goes after the third digit: 1248 = 124.800, 251 = 251.000. Six digits apply at once, otherwise ENT (or EDIT again).</li>
+<li>Right 5 SYNC: sends both radios (frequency and volume) to SRS again, e.g. after starting SRS later than DCS. Both are also sent 3 s after you spawn.</li>
+<li>Presets come from settings.lua (<code>srs_vhf_presets = {124.8, 131.0}</code>, <code>srs_uhf_presets = {251.0, 264.0}</code>) until you change them on the page; your changes, the channels and volumes are kept in <code>Saved Games\DCS\Vitezovi-MFD-Addon\srs_radios.txt</code>.</li>
+<li>Binds (category Vitezovi MFD): SRS radio 2 / 3 channel up / down and volume up / down, on any page and with the MFD off.</li>
+<li>Radios 2 and 3 are SRS "expansion" radios: the SRS server must allow them. SRS does not report back, so the page shows what it last sent. <code>srs_radios = false</code> in settings.lua turns it off, <code>srs_port</code> changes the port.</li>
+</ul>
+<p><strong>FPAS (MENU right 1):</strong> fuel and engines.</p>
+<ul>
+<li>Top row (v1.8.3): fuel at the active (next) steerpoint and the time to get there, e.g. AT W3 1840 KG 4:12 MIN. Worked out from the straight-line distance, your ground speed and the fuel flow measured now (TOT speeds are not used). LOW is added when you would arrive under the reserve; NO STEERPOINT when none is selected.</li>
+<li>Second row: time and range to the 500 kg reserve (1,102 lb in imperial). Then best range and endurance (estimates), engine RPM and EGT.</li>
+<li>Left 1 BINGO: type the fuel on the UFCP keypad in the units shown (kg, or lb in imperial), ENT. Below bingo, a BINGO FUEL alert shows on every page.</li>
+<li>Left 2 HOME: cycles through the plan's airfields and your markpoints, with fuel needed to get there and fuel on arrival. With no airfield in the cartridge and no markpoint it shows HOME -- (common on air starts): drop a markpoint over your base, or load a cartridge that has your home airfield.</li>
+</ul>
+<figure class="fig"><div class="shot"><a href="img/m_fpas.png" title="Open full size"><img src="img/m_fpas.png" alt="FPAS page, annotated with numbered markers" loading="lazy"></a></div><figcaption>FPAS page</figcaption></figure>
+
+<ol class="legend">
+<li>Total fuel.</li>
+<li>RPM and EGT.</li>
+<li>At the current setting: fuel and time to the next steerpoint (top row), then time and range to the reserve.</li>
+<li>Best range.</li>
+<li>Best endurance.</li>
+<li>Bingo and home figures.</li>
+<li>BINGO (L1).</li>
+<li>HOME (L2).</li>
+</ol>
+<p><strong>SMS (MENU right 2):</strong> the jet seen from behind, like the stores page of the upgraded MiG-29: a line from each pylon down to its store, the store's symbol and its name. The centre tank hangs right under the jet. Amber = selected station. Under the picture: the selected station, gun rounds, chaff and flares. The selection follows the External Stores switch: INBD = stations 3 and 5; OUTBD = 2 and 6, then 1 and 7 once those are empty.</p>
+<figure class="fig"><div class="shot"><a href="img/m_sms.png" title="Open full size"><img src="img/m_sms.png" alt="SMS page, annotated with numbered markers" loading="lazy"></a></div><figcaption>SMS page</figcaption></figure>
+
+<ol class="legend">
+<li>Wing pylon, with its line down to the store.</li>
+<li>Store symbol and name.</li>
+<li>Selected station (amber).</li>
+<li>Centre tank, on the jet.</li>
+<li>Selected station and store.</li>
+<li>Gun rounds, chaff and flares.</li>
+<li>Summary of the load.</li>
+</ol>
+<p><strong>FLT (MENU right 3):</strong> your flight's positions, radar and jammer status, alive or lost.</p>
+<ul>
+<li>Left 1 ADD lists friendly aircraft (players first); pick up to 5 with the right buttons. Left 2 removes the selected member.</li>
+<li>Members are remembered between flights.</li>
+<li>Fuel and weapons of other jets are not available outside single player, so FLT shows radar / jammer / alive instead.</li>
+</ul>
+<figure class="fig"><div class="shot"><a href="img/m_flt.png" title="Open full size"><img src="img/m_flt.png" alt="FLT page, annotated with numbered markers" loading="lazy"></a></div><figcaption>FLT page</figcaption></figure>
+
+<ol class="legend">
+<li>Flight members on the right buttons.</li>
+<li>Status of the selected member.</li>
+<li>ADD (L1).</li>
+<li>REM (L2).</li>
+</ol>
+<p><strong>RWR (MENU right 4):</strong> the SPO-15 picture on the MFD. It shows exactly what the SPO-15 shows: sector lamps, type letters and signal strength. It does not name the radar or aircraft that is painting you.</p>
+<ul>
+<li>The main threat sits in its direction, nearer the centre the stronger it is, with its SPO-15 type letter (P Z H N F S).</li>
+<li>Amber = main threat, red ring = locked on you, flashing ring and banner = missile launch.</li>
+<li>Other threats show their direction on the outer ring.</li>
+</ul>
+<figure class="fig"><div class="shot"><a href="img/m_rwr.png" title="Open full size"><img src="img/m_rwr.png" alt="RWR page (SPO-15), annotated with numbered markers" loading="lazy"></a></div><figcaption>RWR page (SPO-15)</figcaption></figure>
+
+<ol class="legend">
+<li>Heading tape, the same as on the SA page.</li>
+<li>Chaff and flares left.</li>
+<li>Scope with your jet in the middle. The ring is a compass turned with your heading; the mark at the top is your nose.</li>
+<li>Main threat: its SPO-15 type letter in its sector, nearer the centre the stronger it is; red ring = locked on you.</li>
+<li>Other lit sectors on the outer ring. They carry a type letter only when one other type lamp is lit, otherwise "?".</li>
+<li>Main threat line: type letter, sector direction, power level (out of 15) and LOCK or LAUNCH.</li>
+<li>All type lamps that are lit.</li>
+<li>Directions of the other lit sectors (above or below for the main threat shows under these when the SPO-15 lights it).</li>
+</ol>
+<h2 id="loft-page">LOFT page</h2>
+<p><strong>LOFT (MENU right 5, v1.8.4):</strong> cues for loft (toss) attacks with unguided weapons on the <strong>active steerpoint</strong>: S-8 and S-24B rockets, FAB, OFAB, BetAB and RBK bombs. Put the steerpoint on the target, select the stations on the SMS page as usual and fly at it at a steady speed and height. The page tells you when to pull, how far, and when to fire. It is advisory only and does not fire anything.</p>
+<figure class="fig"><div class="shot"><a href="img/m_loft.png" title="Open full size"><img src="img/m_loft.png" alt="LOFT page holding 20 degrees with IN RNG showing, annotated with numbered markers" loading="lazy"></a></div><figcaption>LOFT page, holding 20° with S-8s, IN RNG showing (drawing of the page)</figcaption></figure>
+
+<ol class="legend">
+<li>Heading tape with the steerpoint diamond.</li>
+<li>Range bar. The yellow caret is your range to the steerpoint. OPT = start the pull here for the set angle, MIN = a level shot, MAX = the best angle with a 45° pull. The scale on top rounds to a whole number of km (NM in imperial). With S-8 pods and RBK a green band above OPT marks the IN RNG zone.</li>
+<li>Pitch ladder around the jet symbol, a line every 5°. The thick yellow line is your release angle.</li>
+<li>Steering bar on your ground track (fly it to the centre) and STEER L / R in degrees (ON COURSE within 1°).</li>
+<li>Climb angle scale with your flight path angle (white caret) and the release angle bracket. All angles on this page are the flight path angle, not the nose: in a pull the nose sits 3 to 4° higher.</li>
+<li>The cue (see below), with the distance short or long underneath.</li>
+<li>Readouts: range, ground speed, flight path angle / release angle, time of flight, height above the target, level and max range.</li>
+<li>Side view: your jet, the trajectory, the target triangle and the impact cross.</li>
+<li>W+ / W− step the steerpoint, WPN picks a weapon by hand (MANUAL; press on until AUTO to follow the SMS again).</li>
+<li>ANG+ / ANG− change the release angle by 1° (5 to 45°), DEF goes back to the weapon's default (rockets 20°, bombs 25°).</li>
+</ol>
+<p>The cues, in order:</p>
+<ul>
+<li><strong>PULL IN m:ss</strong>: time to the pull point at your present ground speed. The range bar caret reaches OPT at the same moment.</li>
+<li><strong>PULL</strong>: pull up smoothly at about <strong>4 g</strong> until the yellow line sits on the jet symbol. The pull point already allows for the ground and height you cover in a 4 g pull at your speed.</li>
+<li><strong>HOLD 20</strong>: you are at the angle but still short; hold it.</li>
+<li><strong>IN RNG</strong> (S-8 pods and RBK only): a shot fired now lands within 500 m short. Start a ripple here and it walks through the target. Underneath: the distance short and the seconds to SHOOT.</li>
+<li><strong>SHOOT</strong> (green): a shot fired now lands on the steerpoint. Bombs and S-24B: within ±50 m. S-8 pods and RBK: about 60 m short to 150 m long. The page flies a fresh shot from your real speed, climb angle and height ten times a second, so a softer or harder pull still gets the right SHOOT.</li>
+<li><strong>PAST RELEASE</strong>, <strong>INSIDE LOFT</strong>, <strong>OUT OF RANGE</strong>, <strong>NO STEERPOINT</strong>, <strong>NO WEAPON</strong> (amber) explain why there is no solution.</li>
+</ul>
+<p>Weapons marked EST next to the weapon name (FAB-250, OFAB-250, BetAB, RBK) use estimated drag. S-8, S-24B and FAB-500 were checked against shots in DCS (within about 1 to 2 %). Wind is not in the calculation, and the target height comes from the map. If you are still pulling when SHOOT comes up and fire late, the shot goes long: finish the pull to the yellow line. Turn the page off with <code>loft_page = false</code> in settings.lua.</p>
+<h2 id="ufcp-buttons-and-the-stp-switch">UFCP buttons and the STP switch</h2>
+<p>Three UFCP keys belong to the add-on (their labels are changed on the panel) and the keypad types values for the MFD pages.</p>
+<p>The UFCP is powered by the Aircraft Systems Supply switch (System Power Panel, battery or ground power on first); it takes a few seconds to come on and to go off. The add-on's lines on it follow the same power.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>UFCP control</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MRK</td>
+<td>Markpoint at the SA cursor, or under the jet</td>
+</tr>
+<tr>
+<td>DIR (was DVR)</td>
+<td>Fly direct to the selected steerpoint from here</td>
+</tr>
+<tr>
+<td>NAV (was FLT/MENU)</td>
+<td>NAV page; again = back</td>
+</tr>
+<tr>
+<td>Keypad, ENT, CLR</td>
+<td>Values for HSI, BINGO, TOT and typed-in waypoints</td>
+</tr>
+<tr>
+<td>STP switch</td>
+<td>With a cartridge loaded: step through its steerpoints</td>
+</tr>
+</tbody>
+</table></div>
+<p>With a cartridge loaded the UFCP shows the add-on's steerpoint: line 1 "STP P3", line 2 its true bearing and distance, the same numbers as the SA and NAV pages. With MSN the STP switch steps the mission route.</p>
+<h2 id="data-cartridges-drawings-and-the-dtc-planner">Data cartridges, drawings and the DTC Planner</h2>
+<p>A cartridge is a MiG-29 <code>.dtc</code> file in <code>Saved Games\DCS\DTC</code>, made in DCS's own DTC editor or in the COLLAR Planner (the Vitezovi DTC Planner before 1.9.7). Only cartridges for the current map are listed.</p>
+<ul>
+<li><strong>One cartridge for both worlds:</strong> its 3 waypoints, 3 airfields and 3 RSBN channels drive the jet's own navigation; its route (any length) drives the NAV and SA pages.</li>
+<li><strong>Member tags:</strong> start a point's note with member numbers ("1 IP", "12 TGT"); see Member routes on the NAV page. Notes hold 7 characters.</li>
+<li><strong>Examples installed:</strong> VITEZOVI GCI NETWORK (intercept and escort routes for four members, ranges, FLOT and orbit tracks), VITEZOVI FLIGHT 40 (member routes), VITEZOVI ROUTE 20 (a 20-point route).</li>
+</ul>
+<p><strong>Drawings (.geo.txt)</strong></p>
+<p>An optional file with the same name next to the cartridge (<code>DTC\&lt;name&gt;.dtc</code> + <code>DTC\&lt;name&gt;.geo.txt</code>) adds drawings to the SA page. The DTC Planner's DRAWINGS tab writes it; Notepad works too, one drawing per line, latitude / longitude in decimal degrees, radius in km, # = comment.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RING SA-11 35 42.9000 42.9000</code></td>
+<td>Red ring with name and radius (confirmed threat)</td>
+</tr>
+<tr>
+<td><code>RING? SA-8? 12 42.5500 42.3500</code></td>
+<td>Pink dashed ring (suspected threat)</td>
+</tr>
+<tr>
+<td><code>FLOT MAIN RIDGE 43.55 40.10 / 43.58 40.55</code></td>
+<td>Cyan dashed line</td>
+</tr>
+<tr>
+<td><code>BORDER GEO-RUS 42.85 41.0 / 42.7 41.6</code></td>
+<td>Grey dash-dot-dot line</td>
+</tr>
+<tr>
+<td><code>AREA CAP SOUTH 41.95 42.3 / 41.95 42.9 / 41.75 42.9</code></td>
+<td>Cyan dashed outline with its name</td>
+</tr>
+</tbody>
+</table></div>
+<p>SA page right 1 GEO shows or hides them; threats seen over the datalink stay. "LOADED &lt;name&gt; +GEO" confirms a cartridge with drawings.</p>
+<p><strong>The DTC Planner</strong> makes these files for you: see <a href="#using-the-dtc-planner">Using the DTC Planner</a> below.</p>
+<h2 id="using-the-dtc-planner">Using the DTC Planner</h2>
+<p>The planner is the single file <code>COLLAR Planner.html</code> in the <code>COLLAR Planner</code> folder of the download (<code>Vitezovi DTC Planner.html</code> in v1.8.6). Double-click it and it opens in Chrome or Edge. It works offline with every DCS map built in, so you can pass the file on to squad mates as it is. It remembers the last cartridge you worked on in that browser.</p>
+<p>It also runs <a href="planner/#mig29">online</a>, as the WW DTC Planner: the same MiG-29 planner, plus the ones for the F-15C SIT (WW) and Su-27 Radio (WW) add-ons. Pick <b>MiG-29A</b> at the top; it remembers your choice.</p>
+<p><strong>The screen</strong></p>
+<figure class="fig wide"><div class="shot"><a href="img/dtc_overview.png" title="Open full size"><img src="img/dtc_overview.png" alt="The DTC Planner with the sample cartridge, annotated with numbered markers" loading="lazy"></a></div><figcaption>The DTC Planner with the sample cartridge</figcaption></figure>
+
+<ol class="legend">
+<li><strong>New</strong> (choose the map and a name), <strong>Open…</strong> (load a <code>.dtc</code> and its <code>.geo.txt</code>; select both files together) and <strong>Sample</strong> (the VITEZOVI GCI NETWORK example).</li>
+<li><strong>Save cartridge:</strong> writes <code>NAME.dtc</code> to your Downloads folder, or <code>NAME.zip</code> (holding <code>NAME.dtc</code> and <code>NAME.geo.txt</code>) when the cartridge has drawings.</li>
+<li><strong>Copy .dtc text:</strong> puts the cartridge text on the clipboard instead.</li>
+<li><strong>SELECT:</strong> drag route points and drawings to move them; drag empty map to pan. Delete or Backspace removes what is selected, Esc deselects.</li>
+<li><strong>POINT:</strong> click the map to add a route point after the selected one.</li>
+<li><strong>RING / RING?:</strong> press on the threat's position and drag out the radius (the live radius shows at the bottom). RING is a confirmed threat (red), RING? a suspected one (pink, dashed). A single click makes a 20 km / 10 km ring.</li>
+<li><strong>FLOT / BORDER / AREA:</strong> click corner by corner, then double-click or press Enter to finish (a line needs 2 points, an area 3). Esc cancels.</li>
+<li><strong>Route filter:</strong> ALL, or only flight member 1–4's route.</li>
+<li><strong>Map layers:</strong> F10, TACTICAL, RELIEF, or DCS CHARTS. For DCS CHARTS, pick your map's <code>RasterCharts</code> folder (for example <code>DCS World\Mods\terrains\Caucasus\RasterCharts</code>). It is read on your PC, nothing is uploaded.</li>
+<li><strong>NAVAIDS:</strong> beacons, VOR/TACAN and RSBN on the map on or off.</li>
+<li><strong>Tabs</strong> for the side panel: ROUTE, NAV, RADIOS, DRAWINGS, SA.</li>
+<li><strong>Cartridge name:</strong> also the file name and the name on the MFD's cartridge card.</li>
+<li><strong>Program P1–P3:</strong> a MiG-29 cartridge holds three programs. With "Same route, waypoints and nav aids in all programs" ticked they share everything; untick it to edit each program on its own.</li>
+<li><strong>Route points:</strong> name (keep it short), the flights it belongs to (1–4), X, and altitude in metres. No tick = on every flight's route. X keeps a point out of all four member routes; it stays on ALL and can be picked by hand on the MFD's RTE page.</li>
+<li><strong>Jet waypoints:</strong> the three route points the jet's own navigation gets (WPT 1–3), used when the MFD mod is off or in old-style missions.</li>
+<li><strong>Legend</strong> of the line styles.</li>
+</ol>
+<p>Mouse wheel zooms; + / − and ⤢ (fit the cartridge) are at the top right of the map.</p>
+<p><strong>Making a cartridge, step by step</strong></p>
+<figure class="fig"><div class="shot"><a href="img/dtc_new.png" title="Open full size"><img src="img/dtc_new.png" alt="New cartridge: map and name, annotated with numbered markers" loading="lazy"></a></div><figcaption>New cartridge: map and name</figcaption></figure>
+
+<ol class="legend">
+<li><strong>New:</strong> choose the map and type a name, then <strong>Create</strong>. A cartridge only works on the map it is made for.</li>
+<li><strong>Route:</strong> pick <strong>POINT</strong> and click the route in flying order. Then name each point and set its altitude in ROUTE POINTS.</li>
+<li><strong>Member routes (optional):</strong> tick 1–4 on the points each flight member flies, and check each route with FLT 1–4 above the map.</li>
+<li><strong>NAV tab:</strong> airfields and RSBN (below).</li>
+<li><strong>RADIOS tab:</strong> radio presets and ADF homers (below).</li>
+<li><strong>Drawings (optional):</strong> RING, RING?, FLOT, BORDER and AREA on the map, then name them in the DRAWINGS tab.</li>
+<li><strong>SA tab:</strong> check what the SA page will show.</li>
+<li><strong>Save cartridge</strong> and move the <code>.dtc</code> (or both files from the <code>.zip</code>) from Downloads into <code>Saved Games\DCS\DTC</code>. Restart the mission, then pick the cartridge at start-up or with NAV page right 1 LOAD.</li>
+</ol>
+<p>Save refuses to write a cartridge with an empty route or a radio preset out of range, and tells you why at the bottom of the window. To change a cartridge later, <strong>Open…</strong> its <code>.dtc</code> together with its <code>.geo.txt</code>. Cartridges made in DCS's own DTC editor open too.</p>
+<p><strong>NAV tab: airfields and RSBN</strong></p>
+<figure class="fig"><div class="shot"><a href="img/dtc_nav.png" title="Open full size"><img src="img/dtc_nav.png" alt="NAV tab, annotated with numbered markers" loading="lazy"></a></div><figcaption>NAV tab</figcaption></figure>
+
+<ol class="legend">
+<li>Airfields ARD 1–3: the jet's three aerodromes.</li>
+<li>Runway to land on.</li>
+<li>The cartridge's approach channel field; -1 leaves it empty, as DCS does.</li>
+<li>RSBN 1–3: only the stations on this map are offered.</li>
+</ol>
+<p><strong>RADIOS tab: presets and ADF</strong></p>
+<figure class="fig"><div class="shot"><a href="img/dtc_radios.png" title="Open full size"><img src="img/dtc_radios.png" alt="RADIOS tab, annotated with numbered markers" loading="lazy"></a></div><figcaption>RADIOS tab</figcaption></figure>
+
+<ol class="legend">
+<li>Same radio presets in all three programs.</li>
+<li>Presets CH 0–19 in MHz (100–149.975 or 220–399.975). The COM/NAV page shows them in flight.</li>
+<li>Same ADF in all three programs.</li>
+<li>ADF channels 1–4: outer and inner homer in kHz.</li>
+<li>FILL FROM: fill both homers from an airfield approach or a beacon in one go.</li>
+</ol>
+<p><strong>DRAWINGS tab</strong></p>
+<figure class="fig"><div class="shot"><a href="img/dtc_drawings.png" title="Open full size"><img src="img/dtc_drawings.png" alt="DRAWINGS tab, annotated with numbered markers" loading="lazy"></a></div><figcaption>DRAWINGS tab</figcaption></figure>
+
+<ol class="legend">
+<li>Each drawing with its name: click the name to change it. The name is shown on the SA page.</li>
+<li>Delete the drawing.</li>
+<li>The <code>.geo.txt</code> file exactly as it will be saved (the same format as in the table above).</li>
+<li>Copy the text, for example to paste into a <code>.geo.txt</code> you edit by hand.</li>
+</ol>
+<p><strong>SA tab: preview</strong></p>
+<figure class="fig"><div class="shot"><a href="img/dtc_sa.png" title="Open full size"><img src="img/dtc_sa.png" alt="SA tab, annotated with numbered markers" loading="lazy"></a></div><figcaption>SA tab</figcaption></figure>
+
+<ol class="legend">
+<li><strong>At:</strong> view the route from this point, heading towards the next one.</li>
+<li>Range 20, 40 or 80 km.</li>
+<li>GEO on / off, like SA page right 1 in the jet.</li>
+<li>The SA page as it will look, heading up. Live threats from the jet's datalink are not shown here; in the jet they always stay on.</li>
+</ol>
+<h2 id="options-settings-and-troubleshooting">Options, settings and troubleshooting</h2>
+<p><strong>Options</strong> (DCS Options &gt; Special &gt; MIG-29AM &gt; "SLS COLLAR MFD", "MiG-29 WW MFD" before 1.9.7). They are read when a mission loads, so restart the mission after changing them. Keep the COLLAR Cockpit box ticked: it switches the cockpit on.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Off / on means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datalink</td>
+<td>Off: SA shows only your own radar, FLT is off, the export does not scan the mission's units (saves CPU)</td>
+</tr>
+<tr>
+<td>RWR page</td>
+<td>Off: no RWR page and no launch alerts</td>
+</tr>
+<tr>
+<td>Launch warnings</td>
+<td>Off: launches show as a normal lock, no banner</td>
+</tr>
+<tr>
+<td>RWR missile warnings (1.9.7)</td>
+<td>On: warnings for missiles in the air on the RWR page and the helmet display (FOX 2 inbound, FOX 1 only with a matching SPO-15 lock, FOX 3 once its seeker locks you)</td>
+</tr>
+<tr>
+<td>HMD and HMD size (1.9.7)</td>
+<td>On: the helmet display while the visor is down; the slider sets its size</td>
+</tr>
+<tr>
+<td>Real MFI-55 cursor (1.9.7)</td>
+<td>On: a dark arrow cursor on the SA page; off: the square cursor</td>
+</tr>
+<tr>
+<td>Aggressor / Red Flag (1.9.7)</td>
+<td>On: kill X marks, KNOCK IT OFF and script messages on the MFD</td>
+</tr>
+<tr>
+<td>Moving map</td>
+<td>On: DCS's charts behind the SA page; the MAP button dims them in two steps or hides them in flight</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Brightness:</strong> top-right rocker, left click brighter, right click darker. D/N switch bottom right: left click day, right click night (separate levels). Night uses its own softer colours; threats stay bright (<code>night_palette = false</code> in your settings for the day colours, dimmed).</p>
+<p><strong>Units (v1.8.0):</strong> the MFD follows the MiG-29's own option, DCS Options &gt; Special &gt; MiG-29 &gt; Avionics Units. Imperial gives NM, feet, knots and pounds of fuel on every page; Metric (Native) gives km, metres, km/h and kg. Restart the mission after changing it. To fix it for the MFD alone, put <code>units = "imperial"</code> or <code>units = "metric"</code> in settings.lua; <code>range_units</code>, <code>alt_units</code> and <code>fuel_units</code> change one part only. The bingo you type on FPAS is in the units shown.</p>
+<p><strong>Your settings</strong> (text size, keypad mapping, ranges, units, power and start-up) go into <code>Saved Games\DCS\Vitezovi-MFD-Addon\settings.lua</code>, one per line. The installer creates it, and updates and uninstalls never touch it. For example <code>range_units = "nm"</code>, <code>boot_skip = true</code> (keeps the power button but skips the start-up screens) or <code>power_mode = "always"</code> (MFD always on). All setting names and their defaults are listed in <code>Saved Games\DCS\Mods\tech\COLLAR-Cockpit\Cockpit\Scripts\DL\dl_config.lua</code>; don't edit that file, because updates replace it. Restart the mission after a change.</p>
+<p><strong>Timing log:</strong> add <code>perf_log = true</code> to settings.lua to see how much time the add-on takes in your sim. Every 30 s one block goes to <code>Saved Games\DCS\Logs\mig29dl_perf.log</code> (the MFD, per page), <code>mig29dl_export_perf.log</code> (the export, with your frames per second) and <code>mig29dl_hook_perf.log</code>. Remove the line to switch it off; off, it costs nothing. On busy servers (a read of DCS's list of all units takes 3 ms or more) the export reads it only every 2 to 6 s, 0.5 s per ms it takes (the datalink packet still comes every second, contacts move on by their speed in between); the export log says when it switches.</p>
+<p><strong>Picture only when shown (v1.8.2):</strong> the MFD tells the export once a second whether the SA page (with the map), FLT or PICTURE is on screen, or an intercept is running. If not, the export sends the last picture again instead of reading the unit list; back on SA the picture is fresh within a second. settings.lua <code>dl_pause_off_page = false</code> switches this off.</p>
+<p><strong>Troubleshooting</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MFD stays dark on a cold start</td>
+<td>Battery on, then press PWR (top-left rocker)</td>
+</tr>
+<tr>
+<td>UFCP stays dark</td>
+<td>Aircraft Systems Supply switch on (System Power Panel), then wait a few seconds</td>
+</tr>
+<tr>
+<td>NO DL on the SA page</td>
+<td>No datalink packets: the server switches off export of world objects, or the Datalink option is off. Only your own radar is shown, plus the server's EWR picture reports if it sends them</td>
+</tr>
+<tr>
+<td>No cartridges listed</td>
+<td>Cartridges are listed per map; the file must be a MiG-29 <code>.dtc</code> in <code>Saved Games\DCS\DTC</code></td>
+</tr>
+<tr>
+<td>No moving map</td>
+<td>Check that Moving map is ticked in Options (DCS keeps an older choice) and restart the mission; some maps have no charts. Map black at the long ranges: run <code>INSTALL.bat</code> and answer yes to building the map textures</td>
+</tr>
+<tr>
+<td>Installer stopped with a message about antivirus, a file in use or OneDrive</td>
+<td>Do what the message says, then run <code>INSTALL.bat</code> again; it finishes the job (<code>UNINSTALL.bat</code> undoes it)</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>Logs in <code>Saved Games\DCS\Logs\mig29dl_*.log</code>; send them with your report</td>
+</tr>
+</tbody>
+</table></div>
+<p>The SA datalink is a simulation built from the unit list DCS exports (sensor ranges, radar horizon, terrain): DCS has no real Link 16 for the MiG-29.</p>
+  </article>
+</div>
+</body>
+</html>
