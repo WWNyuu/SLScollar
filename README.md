@@ -14,7 +14,7 @@ A modern cockpit and avionics for the DCS MiG-29A Fulcrum, version 0.5: three co
 
 ## Install
 
-1. Download the setup from the latest release: https://github.com/WWNyuu/SLScollar/releases/latest/download/SLS_COLLAR_Setup_web.exe (under 1 MB). It is not code-signed: on Windows SmartScreen choose "More info", then "Run anyway".
+1. Download the setup from the latest release: https://github.com/WWNyuu/SLScollar/releases/latest/download/SLS_COLLAR_Setup_web.exe (about 4 MB). It is not code-signed: on Windows SmartScreen choose "More info", then "Run anyway".
 2. Run it with DCS closed. It finds DCS and asks where you fly most (MP-safe or Everything) and which cockpit you want.
 3. SLS Hub stays in the tray: options, cockpit choice, MP-safe mode, Repair after a DCS update, updates with one click.
 4. In the jet: battery on, press PWR (top-left rocker on the MFD), choose a cartridge.
