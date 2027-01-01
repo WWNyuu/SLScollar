@@ -1,5 +1,5 @@
-/* RELEASE SWITCH for every page: until 0.5 is out the next line hides .out; on release day change it to .soon{display:none!important} */
-.out{display:none!important}
+/* RELEASE SWITCH for every page: 0.5 is out, so the next line hides the coming soon notes */
+.soon{display:none!important}
 
 /* Colours come from the jet's own screens: teal page frame, royal blue labels, light page by day, black page by night. */
 :root{color-scheme:light dark;
