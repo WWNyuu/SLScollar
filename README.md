@@ -2,7 +2,7 @@
 
 **C**ombat **O**verlay and **L**ink **L**ayer, **A**vionics **R**etrofit, by Short Leash Systems. Formerly the MiG-29 WW MFD of the 127th Vitezovi FAS "Wild Wolves".
 
-A modern cockpit and avionics for the DCS MiG-29A Fulcrum, version 0.5: three cockpits (Polish, Tall MFI and Wide MFI), a datalink SA page on a moving map, PICTURE and intercept steering, NAV with time on target, fuel planning, stores, RWR with missile warnings, a terrain page with TERRAIN and PULL UP, a helmet display and optional HUD symbols. Optional extras: a Link 16 overlay, extra weapons, air-to-air refuelling with a fixed or a folding probe, and carrier operations with catapult and arresting hook.
+A modern cockpit and avionics for the DCS MiG-29A Fulcrum, version 0.5 (coming soon, the download today is still 0.4.37): three cockpits (Polish, Tall MFI and Wide MFI), a datalink SA page on a moving map, PICTURE and intercept steering, NAV with time on target, fuel planning, stores, RWR with missile warnings, a terrain page with TERRAIN and PULL UP, a helmet display and optional HUD symbols. Optional extras: a Link 16 overlay, extra weapons, air-to-air refuelling with a fixed or a folding probe, and carrier operations with catapult and arresting hook.
 
 **Website and pilot manual:** see the GitHub Pages site of this repository (`index.html`, `manual.html`). The planner also runs online at `planner/` (the WW DTC Planner, with the F-15C SIT and Su-27 Radio planners).
 
