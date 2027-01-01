@@ -2,21 +2,26 @@
 
 **C**ombat **O**verlay and **L**ink **L**ayer, **A**vionics **R**etrofit, by Short Leash Systems. Formerly the MiG-29 WW MFD of the 127th Vitezovi FAS "Wild Wolves".
 
-A modern multifunction display for the DCS MiG-29A Fulcrum in its own COLLAR Cockpit: a datalink SA page, PICTURE and intercept steering, NAV with time on target, fuel planning, stores, RWR with missile warnings, LOFT, a helmet display, optional HUD symbols and a full power-up sequence. Optional extras: a Link 16 overlay, air-to-air refuelling and a fixed IFR probe.
+A modern cockpit and avionics for the DCS MiG-29A Fulcrum, version 0.5 (coming soon, the download today is still 0.4.37): three cockpits (Polish, Tall MFI and Wide MFI), a datalink SA page on a moving map, PICTURE and intercept steering, NAV with time on target, fuel planning, stores, RWR with missile warnings, a terrain page with TERRAIN and PULL UP, a helmet display and optional HUD symbols. Optional extras: a Link 16 overlay, extra weapons, air-to-air refuelling with a fixed or a folding probe, and carrier operations with catapult and arresting hook.
 
 **Website and pilot manual:** see the GitHub Pages site of this repository (`index.html`, `manual.html`). The planner also runs online at `planner/` (the WW DTC Planner, with the F-15C SIT and Su-27 Radio planners).
 
 ## Requirements
 
 - DCS: MiG-29A Fulcrum (full-fidelity module)
-- Nothing else: the setup brings the COLLAR Cockpit, our own MiG-29A cockpit (MFD, UFCP keypad and radio display), built in reference to the Polish Air Force MiG-29A upgrade.
+- Windows. Nothing else: the setup brings the cockpits.
+- For the deck crew on the American carriers: ED's Supercarrier module.
 
 ## Install
 
 1. Download the setup from the latest release: https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe (under 1 MB). It is not code-signed: on Windows SmartScreen choose "More info", then "Run anyway".
-2. Run it with DCS closed. It finds DCS and Saved Games, downloads COLLAR and the COLLAR Cockpit and asks what to install (Full, Bolt-on only, or your own pick). Every feature is marked for the multiplayer integrity check.
-3. SLS Hub stays in the tray: feature switches, MP-safe mode, Repair after a DCS update, updates with one click.
+2. Run it with DCS closed. It finds DCS and asks where you fly most (MP-safe or Everything) and which cockpit you want.
+3. SLS Hub stays in the tray: options, cockpit choice, MP-safe mode, Repair after a DCS update, updates with one click.
 4. In the jet: battery on, press PWR (top-left rocker on the MFD), choose a cartridge.
+
+## Multiplayer
+
+In the public version the datalink fails the integrity check on purpose, and HUD symbols, goggles, the glass monocle, extra weapons, ECM, air refuelling and carrier operations fail it too. MP-safe mode in SLS Hub (close DCS, press Apply) takes them all out and puts them back.
 
 ## Credits
 
