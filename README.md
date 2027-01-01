@@ -1,6 +1,6 @@
 # SLS COLLAR for the MiG-29A
 
-**C**ombat **O**verlay and **L**ink **L**ayer, **A**vionics **R**etrofit, by Short Leash Systems. Formerly the MiG-29 WW MFD of the 127th Vitezovi FAS "Wild Wolves".
+**C**ombat **O**verlay and **L**ink **L**ayer, **A**vionics **R**etrofit, by Short Leash Systems. Formerly the MiG-29 WW MFD of the 59th TFW "Dongos".
 
 A modern cockpit and avionics for the DCS MiG-29A Fulcrum, version 0.5 (coming soon, the download today is still 0.4.37): three cockpits (Polish, Tall MFI and Wide MFI), a datalink SA page on a moving map, PICTURE and intercept steering, NAV with time on target, fuel planning, stores, RWR with missile warnings, a terrain page with TERRAIN and PULL UP, a helmet display and optional HUD symbols. Optional extras: a Link 16 overlay, extra weapons, air-to-air refuelling with a fixed or a folding probe, and carrier operations with catapult and arresting hook.
 
@@ -25,7 +25,7 @@ In the public version the datalink fails the integrity check on purpose, and HUD
 
 ## Credits
 
-SLS COLLAR (MFD pages, start-up, datalink, Link 16 overlay, air refuelling, IFR probe, setup, SLS Hub and planner): Short Leash Systems / 127th Vitezovi FAS "Wild Wolves". COLLAR Cockpit (MFD, UFCP keypad, radio display, model and textures): Short Leash Systems, built in reference to the Polish Air Force MiG-29A upgrade. DCS World and the MiG-29A Fulcrum: Eagle Dynamics. MFD font: Share Tech Mono (SIL Open Font License).
+SLS COLLAR (MFD pages, start-up, datalink, Link 16 overlay, air refuelling, IFR probe, setup, SLS Hub and planner): Short Leash Systems / 59th TFW "Dongos". COLLAR Cockpit (MFD, UFCP keypad, radio display, model and textures): Short Leash Systems, built in reference to the Polish Air Force MiG-29A upgrade. DCS World and the MiG-29A Fulcrum: Eagle Dynamics. MFD font: Share Tech Mono (SIL Open Font License).
 
 ## The website
 
