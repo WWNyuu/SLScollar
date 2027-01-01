@@ -1,6 +1,6 @@
 # SLS COLLAR for the MiG-29A
 
-**C**ombat **O**verlay and **L**ink **L**ayer, **A**vionics **R**etrofit, by Short Leash Systems. Formerly the MiG-29 WW MFD of the 59th TFW "Dongos".
+**C**ombat **O**verlay and **L**ink **L**ayer, **A**vionics **R**etrofit, by Short Leash Systems. Formerly the MiG-29 WW MFD of the 59th vTFW "Dongó".
 
 A modern cockpit and avionics for the DCS MiG-29A Fulcrum, version 0.5: three cockpits (Polish, Tall MFI and Wide MFI), a datalink SA page on a moving map, PICTURE and intercept steering, NAV with time on target, fuel planning, stores, RWR with missile warnings, a terrain page with TERRAIN and PULL UP, a helmet display and optional HUD symbols. Optional extras: a Link 16 overlay, extra weapons, air-to-air refuelling with a fixed or a folding probe, and carrier operations with catapult and arresting hook.
 
@@ -14,7 +14,7 @@ A modern cockpit and avionics for the DCS MiG-29A Fulcrum, version 0.5: three co
 
 ## Install
 
-1. Download the setup from the latest release: https://github.com/WWNyuu/vitezovi-mig29-mfd/releases/latest/download/SLS_COLLAR_Setup_web.exe (under 1 MB). It is not code-signed: on Windows SmartScreen choose "More info", then "Run anyway".
+1. Download the setup from the latest release: https://github.com/WWNyuu/SLScollar/releases/latest/download/SLS_COLLAR_Setup_web.exe (under 1 MB). It is not code-signed: on Windows SmartScreen choose "More info", then "Run anyway".
 2. Run it with DCS closed. It finds DCS and asks where you fly most (MP-safe or Everything) and which cockpit you want.
 3. SLS Hub stays in the tray: options, cockpit choice, MP-safe mode, Repair after a DCS update, updates with one click.
 4. In the jet: battery on, press PWR (top-left rocker on the MFD), choose a cartridge.
@@ -25,7 +25,7 @@ In the public version the datalink fails the integrity check on purpose, and HUD
 
 ## Credits
 
-SLS COLLAR (MFD pages, start-up, datalink, Link 16 overlay, air refuelling, IFR probe, setup, SLS Hub and planner): Short Leash Systems / 59th TFW "Dongos". COLLAR Cockpit (MFD, UFCP keypad, radio display, model and textures): Short Leash Systems, built in reference to two real upgrades of the MiG-29: the Polish Air Force one (Polish cockpit) and the one with the MFI-55 display (MFI cockpits). DCS World and the MiG-29A Fulcrum: Eagle Dynamics. MFD font: Share Tech Mono (SIL Open Font License).
+SLS COLLAR (MFD pages, start-up, datalink, Link 16 overlay, air refuelling, IFR probe, setup, SLS Hub and planner): Short Leash Systems / 59th vTFW "Dongó". COLLAR Cockpit (MFD, UFCP keypad, radio display, model and textures): Short Leash Systems, built in reference to two real upgrades of the MiG-29: the Polish Air Force one (Polish cockpit) and the one with the MFI-55 display (MFI cockpits). DCS World and the MiG-29A Fulcrum: Eagle Dynamics. MFD font: Share Tech Mono (SIL Open Font License).
 
 ## The website
 
